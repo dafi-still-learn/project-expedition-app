@@ -10,7 +10,7 @@ class Profil(Base):
     email = Column(String)
     nama_user = Column(String)
     nama_panggilan = Column(String)
-    tanggal_hari_user = Column(DateTime)
+    tanggal_lahir_user = Column(DateTime)
     nomor_hp_user = Column(String)
     alamat_sekarang = Column(String)
     penempatan = Column(String)

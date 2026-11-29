@@ -38,16 +38,46 @@ function Login() {
           localStorage.setItem("username", username);
           login(result.data.access_token);
           navigate("/dashboard");
-          if (checkDataProfil === true) {
+          if (checkDataProfil?.data.success === true) {
             navigate("/dashboard");
+
+            localStorage.setItem(
+              "email_user",
+              checkDataProfil?.data.email_user,
+            );
+            localStorage.setItem("nama_user", checkDataProfil?.data.nama_user);
+            localStorage.setItem(
+              "nama_panggilan",
+              checkDataProfil?.data.nama_panggilan,
+            );
+            localStorage.setItem(
+              "tanggal_lahir_user",
+              checkDataProfil?.data.tanggal_lahir_user,
+            );
+            localStorage.setItem(
+              "nomor_hp_user",
+              checkDataProfil?.data.nomor_hp_user,
+            );
+            localStorage.setItem(
+              "alamat_sekarang",
+              checkDataProfil?.data.alamat_sekarang,
+            );
+            localStorage.setItem(
+              "penempatan",
+              checkDataProfil?.data.penempatan,
+            );
+            localStorage.setItem(
+              "jabatan_sekarang",
+              checkDataProfil?.data.jabatan_sekarang,
+            );
 
             console.log("user sudah memiliki profil");
           }
-          if (checkDataProfil === false) {
+          if (checkDataProfil?.data.success !== true) {
             localStorage.setItem("username", username);
             localStorage.setItem("profilComplete", "true");
-            localStorage.setItem("userId", result.data["user_id"]);
-            localStorage.setItem("emailUser", result.data["email_user"]);
+            localStorage.setItem("userId", result.data?.user_id);
+            localStorage.setItem("emailUser", result.data?.email_user);
 
             navigate("/dashboard");
           }
@@ -55,16 +85,46 @@ function Login() {
           // DATA TOKEN DARI USER DIKIRIM KE AUTH CONTEXT UNTUK DI PROSES PADA TAHAP SELAJUTNYA DI AUTHENTICATION DAN AUDHOTIZATION
           localStorage.setItem("username", username);
           login(result.data.access_token);
-          if (checkDataProfil === true) {
+          if (checkDataProfil?.data.success === true) {
             navigate("/dashboard");
+
+            localStorage.setItem(
+              "email_user",
+              checkDataProfil?.data.email_user,
+            );
+            localStorage.setItem("nama_user", checkDataProfil?.data.nama_user);
+            localStorage.setItem(
+              "nama_panggilan",
+              checkDataProfil?.data.nama_panggilan,
+            );
+            localStorage.setItem(
+              "tanggal_lahir_user",
+              checkDataProfil?.data.tanggal_lahir_user,
+            );
+            localStorage.setItem(
+              "nomor_hp_user",
+              checkDataProfil?.data.nomor_hp_user,
+            );
+            localStorage.setItem(
+              "alamat_sekarang",
+              checkDataProfil?.data.alamat_sekarang,
+            );
+            localStorage.setItem(
+              "penempatan",
+              checkDataProfil?.data.penempatan,
+            );
+            localStorage.setItem(
+              "jabatan_sekarang",
+              checkDataProfil?.data.jabatan_sekarang,
+            );
 
             console.log("user sudah memiliki profil");
           }
-          if (checkDataProfil === false) {
+          if (checkDataProfil?.data.success !== true) {
             localStorage.setItem("username", username);
             localStorage.setItem("profilComplete", "true");
-            localStorage.setItem("userId", result.data["user_id"]);
-            localStorage.setItem("emailUser", result.data["email_user"]);
+            localStorage.setItem("userId", result.data?.user_id);
+            localStorage.setItem("emailUser", result.data?.email_user);
 
             navigate("/dashboard");
           }

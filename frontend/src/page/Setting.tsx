@@ -8,7 +8,7 @@ import { Theme } from "../settings/ThemeSettings";
 import { DataDiagram } from "../settings/DataDiagramSettings";
 
 function Setting({ onClose }: any) {
-  const [openEditProfil, setOpenEditProfil] = useState<boolean>(false);
+  const [openEditProfil, setOpenEditProfil] = useState<boolean>(true);
   const [openPrivacy, setOpenPrivacy] = useState<boolean>(false);
   const [openDataExport, setOpenDataExport] = useState<boolean>(false);
   const [openTheme, setOpenTheme] = useState<boolean>(false);
@@ -27,7 +27,7 @@ function Setting({ onClose }: any) {
           id="container-setting"
         >
           <div className="grid grid-cols-1 gap-3 grid-rows-13 col-span-1 justify-between">
-            <ul className="row-span-12 shadow-lg">
+            <ul className="row-span-12 shadow-lg flex flex-col gap-2">
               <li>
                 <button
                   onClick={() => {

@@ -153,6 +153,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     localStorage.removeItem("emailUser");
     localStorage.removeItem("profilComplete");
 
+    localStorage.removeItem("email_user");
+    localStorage.removeItem("nama_user");
+    localStorage.removeItem("nama_panggilan");
+    localStorage.removeItem("tanggal_lahir_user");
+    localStorage.removeItem("nomor_hp_user");
+    localStorage.removeItem("alamat_sekarang");
+    localStorage.removeItem("penempatan");
+    localStorage.removeItem("jabatan_sekarang");
+
     setRole(null);
     setToken(null);
     setLoading(true);

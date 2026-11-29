@@ -1,21 +1,22 @@
 import "../css/Profil.css";
 import "../index.css";
-import { useState } from "react";
+import React, { useState } from "react";
 import { postDataProfil } from "../services/dataProfil";
 
-function Profil() {
-  const [nama, setNama] = useState("");
-  const [panggilan, setPanggilan] = useState("");
-  const [tanggalLahir, setTanggalLahir] = useState("");
-  const [nomorHp, setNomorHp] = useState("");
-  const [alamat, setAlamat] = useState("");
-  const [penempatan, setPenempatan] = useState("");
-  const [jabatan, setJabatan] = useState("");
+function Profil({ onComplete }: any): React.JSX.Element {
+  const [nama, setNama] = useState<string>("");
+  const [panggilan, setPanggilan] = useState<string>("");
+  const [tanggalLahir, setTanggalLahir] = useState<any>("");
+  const [nomorHp, setNomorHp] = useState<string>("");
+  const [alamat, setAlamat] = useState<string>("");
+  const [penempatan, setPenempatan] = useState<string>("");
+  const [jabatan, setJabatan] = useState<string>("");
 
-  const user_id = localStorage.getItem("userId");
-  const email_user = localStorage.getItem("emailUser");
+  const userIdRaw = localStorage.getItem("userId");
+  const email_user = localStorage.getItem("emailUser") ?? "";
+  const user_id = userIdRaw ? Number(userIdRaw) : null;
 
-  const handlerProfil = async (e) => {
+  const handlerProfil = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
@@ -30,6 +31,10 @@ function Profil() {
       ) {
         alert("isi profil dengan benar");
       } else {
+        if (!user_id) {
+          alert("user_id tidak ditemukan di localStorage");
+          return;
+        }
         const response = await postDataProfil(
           user_id,
           email_user,
@@ -41,10 +46,24 @@ function Profil() {
           penempatan,
           jabatan,
         );
-        if (response && response.status == 200) {
-          localStorage.removeItem("profilComplete");
-        }
-        return response;
+
+        onComplete;
+
+        console.log("response profil ", response?.data.email_user);
+        localStorage.setItem("email_user", response?.data.email_user);
+        localStorage.setItem("nama_user", response?.data.nama_user);
+        localStorage.setItem("nama_panggilan", response?.data.nama_panggilan);
+        localStorage.setItem(
+          "tanggal_lahir_user",
+          response?.data.tanggal_lahir_user,
+        );
+        localStorage.setItem("nomor_hp_user", response?.data.nomor_hp_user);
+        localStorage.setItem("alamat_sekarang", response?.data.alamat_sekarang);
+        localStorage.setItem("penempatan", response?.data.penempatan);
+        localStorage.setItem(
+          "jabatan_sekarang",
+          response?.data.jabatan_sekarang,
+        );
       }
     } catch (err) {
       console.log("terjadi error pada pengiriman data profil", err);

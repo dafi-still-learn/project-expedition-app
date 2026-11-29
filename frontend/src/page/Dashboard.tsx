@@ -7,9 +7,12 @@ import Profil from "../components/Profil";
 import { DiagramLine } from "../components/DiagramLine";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
 import { useGetDataPelanggan } from "../hooks/useGetDataPelanggan";
+import { useState } from "react";
 
 function Dashboard() {
-  const openProfil = localStorage.getItem("profilComplete");
+  const [openProfil, setOpenProfil] = useState(
+    localStorage.getItem("profilComplete") !== null,
+  );
 
   const { dataPaket, loadingPaket } = useGetDataPaket();
   const { dataPelanggan, loadingPelanggan } = useGetDataPelanggan();
@@ -37,8 +40,9 @@ function Dashboard() {
   return (
     <>
       <section className="w-screen h-screen" id="Container-dashboard">
-        {openProfil && <Profil></Profil>}
-        {/* <Profil></Profil> */}
+        {openProfil && (
+          <Profil onComplete={() => setOpenProfil(false)}></Profil>
+        )}
         <div className="flex flex-col gap-5 overflow-hidden h-[calc(100vh-80px)]">
           <Navbar></Navbar>
           <div

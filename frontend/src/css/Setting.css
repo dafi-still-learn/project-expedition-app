@@ -9,16 +9,17 @@
   border: 2px solid black;
   border-radius: 20px;
   padding: 10px;
-  border: 2px solid black;
   z-index: 99999999;
 }
 
 #container-setting div ul {
-  display: flex;
-  flex-direction: column;
   border-radius: 10px;
   gap: 5px;
   background-color: var(--color-secondary-bg);
+}
+
+#container-setting div ul li {
+  text-align: center;
 }
 
 #container-setting div button {

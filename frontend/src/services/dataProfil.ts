@@ -50,7 +50,7 @@ export const checkProfil = async (user_id: number) => {
     );
 
     console.log("ini isi response profil", response.data);
-    return response.data;
+    return response;
   } catch (err) {
     console.log("terjadi error pada pengecekkan data profil", err);
   }

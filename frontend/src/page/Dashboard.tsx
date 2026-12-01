@@ -1,4 +1,4 @@
-import Navbar from "../components/navbar";
+import { Navbar } from "../components/navbar";
 
 import DiagramFinansial from "../components/DiagramPieFinansial";
 import DiagramFinansialBar from "../components/DiagramBarPacket";
@@ -8,11 +8,14 @@ import { DiagramLine } from "../components/DiagramLine";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
 import { useGetDataPelanggan } from "../hooks/useGetDataPelanggan";
 import { useState } from "react";
+import { ProfilPage } from "../page/ProfilPage";
 
 function Dashboard() {
   const [openProfil, setOpenProfil] = useState(
     localStorage.getItem("profilComplete") !== null,
   );
+
+  const [openProfilPage, setOpenProfilPage] = useState<boolean>(false);
 
   const { dataPaket, loadingPaket } = useGetDataPaket();
   const { dataPelanggan, loadingPelanggan } = useGetDataPelanggan();
@@ -21,10 +24,6 @@ function Dashboard() {
   const item_data_packet = [99, 32, 61];
 
   console.log(Array.isArray(dataPelanggan));
-
-  dataPelanggan.forEach((item) => {
-    console.log(item.nama_pelanggan);
-  });
 
   const harga_pengiriman = Array.isArray(
     dataPaket.map((item) => item.harga_pengiriman),
@@ -43,8 +42,9 @@ function Dashboard() {
         {openProfil && (
           <Profil onComplete={() => setOpenProfil(false)}></Profil>
         )}
+        {openProfilPage && <ProfilPage setClose={setOpenProfilPage} />}
         <div className="flex flex-col gap-5 overflow-hidden h-[calc(100vh-80px)]">
-          <Navbar></Navbar>
+          <Navbar openProfilPage={setOpenProfilPage}></Navbar>
           <div
             className="grid gap-1 grid-rows-2 w-full
             overflow-hidden"

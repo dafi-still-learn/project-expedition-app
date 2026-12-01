@@ -1,6 +1,13 @@
 import { UserCircle, Bell } from "@boxicons/react";
+import React from "react";
 
-function Navbar() {
+export const Navbar = ({
+  openProfilPage,
+}: {
+  openProfilPage: React.Dispatch<React.SetStateAction<boolean>>;
+}): React.JSX.Element => {
+  const namaUser = localStorage.getItem("nama_panggilan");
+
   return (
     <>
       <div className="w-full h-full">
@@ -9,9 +16,10 @@ function Navbar() {
             <button
               className="cursor-pointer flex gap-2 w-full h-full col-span-1"
               id="button-profil"
+              onClick={() => openProfilPage(true)}
             >
               <UserCircle />
-              <h1>Hai, selamat datang Dafi</h1>
+              <h1>Hai, selamat datang {namaUser}</h1>
             </button>
             <div className="col-span-1">
               <button className="cursor-pointer">
@@ -23,6 +31,6 @@ function Navbar() {
       </div>
     </>
   );
-}
+};
 
 export default Navbar;

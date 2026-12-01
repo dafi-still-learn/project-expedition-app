@@ -34,3 +34,20 @@
   border-right: 1px solid white;
   color: white;
 }
+
+#container-profil-page {
+  padding: 20px;
+}
+
+#container-profil-page button {
+  width: 200px;
+  background-color: var(--color-primary);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#container-profil-page button:hover {
+  background-color: var(--color-primary-hover);
+  color: black;
+}

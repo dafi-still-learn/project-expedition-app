@@ -106,7 +106,6 @@ function Setting({ onClose }: any) {
             className="col-span-2 shadow-lg w-full h-full grid grid-rows-10"
             id="setting-detail"
           >
-            <h1 className="row-span-1">detail Pengaturan</h1>
             {openEditProfil && <ProfilPage />}
             {openPrivacy && <PrivacySecurity />}
             {openDataExport && <ExportData />}

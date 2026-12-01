@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
+import { C } from "@boxicons/react";
 
 // BAGIAN UNTUK BERTUGAS UNTUK AUTHENTICATION, VERIFICATION EMAIL, AKUN, PASSWORD
 export const PrivacySecurity = (): React.JSX.Element => {
@@ -9,7 +10,7 @@ export const PrivacySecurity = (): React.JSX.Element => {
 
   const handleVerifikasiEmail = async () => {
     const reponse = await baseURL.get(
-      `/privacy&security/email?email=${email}`,
+      `/settings/privacy&security/email?email=${email}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -17,7 +18,20 @@ export const PrivacySecurity = (): React.JSX.Element => {
       },
     );
 
-    return reponse;
+    console.log(reponse);
+  };
+
+  const changePassword = async () => {
+    const response = await baseURL.get(
+      `/privacy&security/change_password?email=${email}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    console.log(response);
   };
 
   return (
@@ -34,8 +48,8 @@ export const PrivacySecurity = (): React.JSX.Element => {
 
         <div>
           <h1>ganti password</h1>
-          <h1>masukkan username atau email sekarang: </h1>
-          <form action="">
+          <h1>masukkan email sekarang: </h1>
+          <form action="" onSubmit={changePassword}>
             <input type="text" />
             <button type="submit">kirim</button>
           </form>

@@ -23,7 +23,7 @@ router_packet = APIRouter(prefix="/packet")
 @router_packet.post("/input_packet")
 def input_packet_user(data:data_pengiriman, db: Session = Depends(get_db)):
     try:        
-        result_input = input_database_paket(db, data.nama_paket, data.nama_pengirim, data.jenis_paket, data.jumlah_paket, data.asal_paket, data.tujuan_paket, data.berat_paket, data.jalur_pengiriman, data.jarak_paket, data.nomor_hp_pengirim, data.nomor_hp_penerima, data.tanggal_pengiriman, data.tanggal_sampai, data.harga_pengiriman)
+        result_input = input_database_paket(db, data.nama_paket, data.nama_pengirim, data.jenis_paket, data.jumlah_paket, data.asal_paket, data.tujuan_paket, data.berat_paket, data.jalur_pengiriman, data.jarak_paket, data.nomor_hp_pengirim, data.nomor_hp_penerima, data.tanggal_pengiriman, data.tanggal_sampai, data.harga_pengiriman, data.status)
             
         print("ISI DARI RESULT INPUT DATABASE PAKET ", result_input)
         return {

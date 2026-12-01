@@ -16,3 +16,4 @@ class data_pengiriman(BaseModel):
     tanggal_pengiriman: datetime
     tanggal_sampai: datetime
     harga_pengiriman: str
+    status: str

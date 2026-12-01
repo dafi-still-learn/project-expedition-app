@@ -14,7 +14,6 @@ class Pelanggan(Base):
     nama_paket = Column(String)
     asal_pengiriman = Column(String)
     tujuan_pengiriman = Column(String)
-    pengirimn = Column(String)
     jumlah_paket = Column(Integer)
     harga_paket = Column(String)
     

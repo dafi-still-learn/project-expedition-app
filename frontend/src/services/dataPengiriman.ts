@@ -1,6 +1,8 @@
 import baseURL from "../api/Axios";
+import { useAuth } from "../auth/AuthContext";
 
 export const postDataPaket = async (
+  token: string,
   name: string,
   pengirim: string,
   jenis: string,
@@ -15,6 +17,7 @@ export const postDataPaket = async (
   tanggalPengirimanD: string,
   tanggalSampaiD: string,
   hargaPengirimanD: string,
+  status: string = "diproses",
 ) => {
   try {
     const response = await baseURL.post(
@@ -34,8 +37,12 @@ export const postDataPaket = async (
         tanggal_pengiriman: tanggalPengirimanD ?? "",
         tanggal_sampai: tanggalSampaiD ?? "",
         harga_pengiriman: hargaPengirimanD ?? "",
+        status: status,
       },
       {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
         withCredentials: true,
       },
     );

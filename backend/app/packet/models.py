@@ -33,5 +33,6 @@ class ResiPaket(Base):
     nama_paket =Column(String)
     nomor_resi_paket = Column(String, nullable=False)
     raw_seed = Column(String, nullable=False)
+    status = Column(String, nullable=False)
     
     paket = relationship("Paket", back_populates="resi_paket")

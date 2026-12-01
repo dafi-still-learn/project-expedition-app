@@ -6,7 +6,7 @@ from app.service.generate_nomor_resi import generate_nomor_resi_paket
 from app.customers.models import Pelanggan
 from typing import List
 
-def input_database_paket(db: Session, nama_paket, nama_pengirim, jenis_paket, jumlah_paket, asal_paket, tujuan_paket, berat_paket, jalur_pengiriman, jarak_paket, nomor_hp_pengirim, nomor_hp_penerima, tanggal_pengiriman, tanggal_sampai, harga_pengiriman):
+def input_database_paket(db: Session, nama_paket, nama_pengirim, jenis_paket, jumlah_paket, asal_paket, tujuan_paket, berat_paket, jalur_pengiriman, jarak_paket, nomor_hp_pengirim, nomor_hp_penerima, tanggal_pengiriman, tanggal_sampai, harga_pengiriman, status):
     
     smt = (insert(Paket).values(nama_paket=nama_paket, nama_pengirim=nama_pengirim, jenis_paket=jenis_paket, jumlah_paket=jumlah_paket,asal_paket=asal_paket, tujuan_paket=tujuan_paket, berat_paket=berat_paket, jalur_pengiriman=jalur_pengiriman,jarak_paket=jarak_paket, nomor_hp_pengirim=nomor_hp_pengirim, nomor_hp_penerima=nomor_hp_penerima, tanggal_pengiriman=tanggal_pengiriman, tanggal_sampai=tanggal_sampai, harga_pengiriman=harga_pengiriman).returning(Paket))
     
@@ -22,7 +22,8 @@ def input_database_paket(db: Session, nama_paket, nama_pengirim, jenis_paket, ju
         id_paket = paket.id,
         nama_paket = paket.nama_paket,
         nomor_resi_paket = result_generate_resi["hasil_generate_resi_paket"],
-        raw_seed = result_generate_resi["raw_seed"]
+        raw_seed = result_generate_resi["raw_seed"],
+        status = status
     )
     
     db.add(resiPaket)

@@ -1,5 +1,3 @@
-import psycopg2 as ps
-import pandas as pd
 from app.auth.security import hash_password
 
 from sqlalchemy import select
@@ -40,14 +38,16 @@ def validate_akun_login(db: Session, username, password):
     }
 
 def lupa_password_user(db: Session, email):
-    email_akun = db.get(Akun, email)
-    if email_akun is None:
-        print("404 not found")
+    # email_akun = db.get(Akun, email)    
+    rows = db.execute(select(Akun).where(Akun.email == email)).first()
+    
+    if rows is None:
         return False
-    
-    rows = db.execute(select(Akun.email == email_akun)).mappings().one()
-    
-    return rows
+
+    return {
+        "success": True,
+        "data_user": rows
+    }
 
     
         

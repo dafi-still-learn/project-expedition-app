@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException,Response
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from app.database.connection import get_db
-from app.packet.models import Packet
-from app.customers.models import Customers
+from app.packet.models import Paket
+from app.customers.models import Pelanggan
 from app.kurir.models import Kurir
 from app.pembayaran.models import Pembayaran
 
@@ -45,9 +45,9 @@ def _download_excel(df, filename):
 def export_data(data: str, waktu: int, format: str, db: Session = Depends(get_db)):
     try:
         if data == "packet":
-            query = select(Packet)
+            query = select(Paket)
         elif data == "customers":
-            query = select(Customers)
+            query = select(Pelanggan)
         elif data == "kurir":
             query = select(Kurir)
         elif data == "pembayaran":

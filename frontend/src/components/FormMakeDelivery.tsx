@@ -3,6 +3,7 @@ import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
 import { postDataPaket } from "../services/dataPengiriman";
 import { ConfirmPay } from "./ConfirmPay";
 import { HandlePembayaran } from "../services/MetodePembayaran";
+import { useAuth } from "../auth/AuthContext";
 
 type FormDeliveryProps = {
   setNameD: (value: string) => void;
@@ -71,6 +72,8 @@ function FormDelivery({
   const [idTujuan, setIdTujuan] = useState<string>("");
 
   const [idPaket, setIdPaket] = useState<number>(0);
+
+  const { token } = useAuth();
 
   console.log("tanggal pengiriman", typeof tanggalPengirimanD);
   console.log("tanggal sampai", tanggalSampaiD);
@@ -164,6 +167,7 @@ function FormDelivery({
     } else {
       try {
         const result = await postDataPaket(
+          token,
           name,
           pengirim,
           jenis,

@@ -10,10 +10,14 @@ import { useGetDataPelanggan } from "../hooks/useGetDataPelanggan";
 import { useState } from "react";
 import { ProfilPage } from "../page/ProfilPage";
 
+import { NotificationPage } from "../page/NotficationPage";
+
 function Dashboard() {
   const [openProfil, setOpenProfil] = useState(
     localStorage.getItem("profilComplete") !== null,
   );
+
+  const [openNotification, setOpenNotification] = useState<boolean>(false);
 
   const [openProfilPage, setOpenProfilPage] = useState<boolean>(false);
 
@@ -43,10 +47,18 @@ function Dashboard() {
           <Profil onComplete={() => setOpenProfil(false)}></Profil>
         )}
         {openProfilPage && <ProfilPage setClose={setOpenProfilPage} />}
-        <div className="flex flex-col gap-5 overflow-hidden h-[calc(100vh-80px)]">
-          <Navbar openProfilPage={setOpenProfilPage}></Navbar>
+
+        {openNotification && (
+          <NotificationPage setClose={setOpenNotification}></NotificationPage>
+        )}
+
+        <div className="grid grid-rows-16 gap-5 overflow-hidden h-[calc(100vh-80px)]">
+          <Navbar
+            openProfilPage={setOpenProfilPage}
+            openNotification={setOpenNotification}
+          ></Navbar>
           <div
-            className="grid gap-1 grid-rows-2 w-full
+            className="row-span-14 grid gap-1 grid-rows-2 w-full
             overflow-hidden"
             id="dashboard-card"
           >

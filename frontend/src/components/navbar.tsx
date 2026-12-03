@@ -3,14 +3,16 @@ import React from "react";
 
 export const Navbar = ({
   openProfilPage,
+  openNotification,
 }: {
   openProfilPage: React.Dispatch<React.SetStateAction<boolean>>;
+  openNotification: React.Dispatch<React.SetStateAction<boolean>>;
 }): React.JSX.Element => {
   const namaUser = localStorage.getItem("nama_panggilan");
 
   return (
     <>
-      <div className="w-full h-full">
+      <div className="w-full h-full row-span-2">
         <div id="container-navbar">
           <div className="flex justify-between">
             <button
@@ -22,7 +24,10 @@ export const Navbar = ({
               <h1>Hai, selamat datang {namaUser}</h1>
             </button>
             <div className="col-span-1">
-              <button className="cursor-pointer">
+              <button
+                className="cursor-pointer"
+                onClick={() => openNotification(true)}
+              >
                 <Bell />
               </button>
             </div>

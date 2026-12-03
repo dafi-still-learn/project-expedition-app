@@ -238,7 +238,7 @@ body {
 
 #dashboard-card div,
 #pengiriman-card div,
-#make-delivery-card div {
+.make-delivery-card {
   border-radius: 14px;
   background-color: var(--color-primary-bright);
   padding: 10px;

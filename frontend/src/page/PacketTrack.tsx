@@ -26,6 +26,9 @@ function Lacak_paket() {
         },
       );
 
+      if (response.status !== 200) {
+        throw new Error("Gagal mendapatkan data paket");
+      }
       const data = response?.data;
       setDataResi(data || null);
 

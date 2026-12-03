@@ -185,10 +185,10 @@ function FormDelivery({
         );
 
         console.log("ini isi dari data pengiriman ", result);
-        const body = result?.data;
-        const paket = body?.result;
+        // const body = result?.data;
+        // const paket = body?.result;
 
-        const id_paket = paket?.id_paket;
+        const id_paket = result?.data?.result?.id_paket;
 
         console.log("ini id paket ", id_paket);
         setIdPaket(id_paket);
@@ -215,15 +215,15 @@ function FormDelivery({
 
   return (
     <>
-      <div id="container-form-packet" className="row-span-12">
+      <div className="h-full w-full row-span-14">
         <form
           action=""
-          className="grid row-span-12 grid-rows-13 gap-2 w-full h-full"
+          className="flex flex-col gap-10"
           id="form-packet"
           onSubmit={handleDataPengiriman}
         >
-          <div className="row-span-13 flex flex-col gap-3">
-            <label htmlFor="packet-name">
+          <div className="flex flex-col gap-6">
+            <label htmlFor="packet-name" className="flex flex-col">
               nama paket
               <input
                 type="text"
@@ -233,7 +233,7 @@ function FormDelivery({
                 onChange={(e) => setName(e.target.value)}
               />
             </label>
-            <label htmlFor="packet-pengirim">
+            <label htmlFor="packet-pengirim" className="flex flex-col">
               nama pengirim
               <input
                 type="text"
@@ -243,7 +243,7 @@ function FormDelivery({
                 onChange={(e) => setPengirim(e.target.value)}
               />
             </label>
-            <label htmlFor="packet-jenis">
+            <label htmlFor="packet-jenis" className="flex flex-col">
               jenis paket
               <input
                 type="text"
@@ -252,26 +252,26 @@ function FormDelivery({
                 placeholder="enter jenis packet"
                 onChange={(e) => setJenis(e.target.value)}
               />
-              <label htmlFor="packet-jumlah">
-                jumlah paket
-                <input
-                  type="text"
-                  name="packet-jumlah"
-                  id=""
-                  placeholder="enter berat packet"
-                  onChange={(e) => setJumlah(Number(e.target.value))}
-                />
-              </label>
             </label>
-            <label htmlFor="packet-asal">
+            <label htmlFor="packet-jumlah" className="flex flex-col">
+              jumlah paket
+              <input
+                type="text"
+                name="packet-jumlah"
+                id=""
+                placeholder="enter berat packet"
+                onChange={(e) => setJumlah(Number(e.target.value))}
+              />
+            </label>
+            <label htmlFor="packet-asal" className="flex flex-col">
               asal paket
               <OnInputWilayah setName={setAsal} setIdDaerah={setIdAsal} />
             </label>
-            <label htmlFor="packet-tujuan">
+            <label htmlFor="packet-tujuan" className="flex flex-col">
               tujuan paket
               <OnInputWilayah setName={setTujuan} setIdDaerah={setIdTujuan} />
             </label>
-            <label htmlFor="packet-berat">
+            <label htmlFor="packet-berat" className="flex flex-col">
               berat paket
               <input
                 type="text"
@@ -284,7 +284,7 @@ function FormDelivery({
                 }}
               />
             </label>
-            <label htmlFor="packet-mitra">
+            <label htmlFor="packet-mitra" className="flex flex-col">
               jalur pengiriman
               <select
                 name="packet-mitra"
@@ -296,7 +296,7 @@ function FormDelivery({
                 <option value="udara">Udara</option>
               </select>
             </label>
-            <label htmlFor="packet-nomorHp-pengirim">
+            <label htmlFor="packet-nomorHp-pengirim" className="flex flex-col">
               nomor hp pengirim
               <input
                 type="text"
@@ -306,7 +306,7 @@ function FormDelivery({
                 onChange={(e) => setNomorHpPengirim(e.target.value)}
               />
             </label>
-            <label htmlFor="packet-nomorHp-penerima">
+            <label htmlFor="packet-nomorHp-penerima" className="flex flex-col">
               nomor hp penerima
               <input
                 type="text"
@@ -317,7 +317,7 @@ function FormDelivery({
               />
             </label>
           </div>
-          <button type="submit" className="row-span-1">
+          <button type="submit" className="w-[200px] h-[50px] button-form">
             bayar
           </button>
         </form>

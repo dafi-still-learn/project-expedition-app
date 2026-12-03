@@ -44,7 +44,7 @@ function Buat_pengiriman(): React.JSX.Element {
         <div className="h-[95%] w-full grid grid-cols-5 gap-6">
           <div className="col-span-3 make-delivery-card">
             <div className="grid grid-rows-15 gap-6 ">
-              <h1 className="row-span-1">form packet</h1>
+              <h1 className="row-span-1">Buat Pengiriman</h1>
               <FormDelivery
                 setNameD={setNameD}
                 setNamaPengirimD={setPengirimD}

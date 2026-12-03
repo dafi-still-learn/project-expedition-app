@@ -8,6 +8,8 @@ import { Navigate } from "react-router-dom";
 import ExpeditionPage from "./api/ApiExpedition";
 import Pengiriman from "./page/Delivery";
 import Buat_pengiriman from "./page/MakeDelivery";
+import Buat_kurir from "./page/MakeKurir";
+import Buat_mitra from "./page/MakeMitra";
 import Lacak_paket from "./page/PacketTrack";
 import Pelanggan from "./page/Customers";
 import Kurir from "./page/Courier";
@@ -34,6 +36,7 @@ function App() {
             <Route element={<RoleRoute allowedRoles={["ADMIN", "OPERATOR"]} />}>
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="buat_pengiriman" element={<Buat_pengiriman />} />
+              <Route path="buat_kurir" element={<Buat_kurir />} />
               <Route path="lacak_paket" element={<Lacak_paket />} />
               <Route path="lokasi" element={<Lokasi />} />
             </Route>
@@ -42,6 +45,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<RoleRoute allowedRoles={["ADMIN"]} />}>
               <Route path="laporan" element={<Laporan />} />
+              <Route path="buat_mitra" element={<Buat_mitra />} />
               <Route path="pengiriman" element={<Pengiriman />} />
               <Route path="pelanggan" element={<Pelanggan />} />
               <Route path="kurir" element={<Kurir />} />

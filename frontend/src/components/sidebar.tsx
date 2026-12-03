@@ -99,6 +99,14 @@ function Sidebar({ openSetting }: any) {
                   <WalletNote />
                   Pembayaran
                 </Link>
+                <Link to={"/buat_kurir"} className="button_link">
+                  <PlusCircle />
+                  Buat Kurir
+                </Link>
+                <Link to={"/buat_mitra"} className="button_link">
+                  <PlusCircle />
+                  Buat Mitra
+                </Link>
               </div>
             </>
           )}

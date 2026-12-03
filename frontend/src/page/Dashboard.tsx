@@ -40,6 +40,10 @@ function Dashboard() {
       })
     : [];
 
+  const id_paket = Array.isArray(dataPaket.map((item) => item.id))
+    ? dataPaket.map((p) => p.id ?? 0)
+    : [];
+
   return (
     <>
       <section className="w-screen h-screen" id="Container-dashboard">
@@ -65,10 +69,10 @@ function Dashboard() {
             {/* BERISI CARD UNTUK SETIAP FITUR YANG PENTING */}
             <div className="row-span-1 grid grid-cols-3 gap-2  overflow-hidden">
               <div className="shadow-lg flex w-full h-full">
-                <DiagramFinansialBar item_data={item_data_packet} />
+                <DiagramFinansialBar item_data={id_paket} />
               </div>
               <div className="shadow-lg" id="pendapatan-card">
-                <DiagramFinansial item_data={item_data} />
+                <DiagramFinansial item_data={harga_pengiriman} />
               </div>
               <div className="shadow-lg h-full w-full">
                 <h1>hasil pengiriman</h1>

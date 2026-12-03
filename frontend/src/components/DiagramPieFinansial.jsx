@@ -1,7 +1,10 @@
 import Chart from "chart.js/auto";
 import { useRef, useEffect } from "react";
+import { useGetDataPaket } from "../hooks/useGetDataPaket";
 
 function DiagramFinansial({ item_data }) {
+  const { dataPaket } = useGetDataPaket();
+
   const canvasRef = useRef(null);
 
   useEffect(() => {

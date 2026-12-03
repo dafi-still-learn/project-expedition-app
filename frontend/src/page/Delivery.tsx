@@ -25,16 +25,10 @@ const Pengiriman = () => {
 
       <div className="w-screen h-screen relative" id="Container-delivery">
         <div className="w-full h-full relative" id="delivery">
-          <div
-            className="grid gap-6 grid-cols-5 w-full h-full"
-            id="pengiriman-card"
-          >
-            <div className="col-span-4 overflow-y-scroll grid gap-2">
+          <div className="grid gap-6 grid-cols-5 w-full h-full">
+            <div className="col-span-4 overflow-y-scroll grid gap-2 grid-rows-10">
               {/* header & tombol filter */}
-              <div
-                className="flex justify-between bg-amber-200"
-                id="grup-filter"
-              >
+              <div className="flex justify-between bg-amber-200 row-span-1 delivery-card">
                 <h1>pengiriman</h1>
 
                 <button
@@ -46,7 +40,7 @@ const Pengiriman = () => {
               </div>
 
               {/* daftar paket */}
-              <div className="overflow-y-scroll bg-red-200">
+              <div className="overflow-y-scroll row-span-9 delivery-card">
                 {displayData.length === 0 ? (
                   <p className="text-center text-gray-500">Tidak ada data</p>
                 ) : (
@@ -91,18 +85,17 @@ const Pengiriman = () => {
                 )}
               </div>
             </div>
+            {/* detail yang muncul setelah item dipilih */}
+            <DetailDelivery
+              id={selectedItem?.id}
+              nama={selectedItem?.nama_pelanggan}
+              nama_paket={selectedItem?.nama_paket}
+              asal_paket={selectedItem?.asal_paket}
+              tujuan_paket={selectedItem?.tujuan_paket}
+              harga_paket={selectedItem?.harga_paket}
+              jumlah_paket={selectedItem?.jumlah_paket}
+            />
           </div>
-
-          {/* detail yang muncul setelah item dipilih */}
-          <DetailDelivery
-            id={selectedItem?.id}
-            nama={selectedItem?.nama_pelanggan}
-            nama_paket={selectedItem?.nama_paket}
-            asal_paket={selectedItem?.asal_paket}
-            tujuan_paket={selectedItem?.tujuan_paket}
-            harga_paket={selectedItem?.harga_paket}
-            jumlah_paket={selectedItem?.jumlah_paket}
-          />
         </div>
       </div>
     </>

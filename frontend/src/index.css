@@ -237,8 +237,13 @@ body {
 }
 
 #dashboard-card div,
-#pengiriman-card div,
-.make-delivery-card {
+.pengiriman-card,
+.make-delivery-card,
+.kurir-card,
+.packet-tracker-card,
+.location-card,
+.report-card,
+.delivery-card {
   border-radius: 14px;
   background-color: var(--color-primary-bright);
   padding: 10px;

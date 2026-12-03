@@ -19,16 +19,13 @@ function Pelanggan() {
         className="overflow-hidden w-screen h-screen grid"
         id="Container-customer"
       >
-        <div
-          className="grid gap-6 grid-rows-10 overflow-hidden"
-          id="pengiriman-card"
-        >
-          <div className="flex place-item-center row-span-2 bg-red-200">
+        <div className="grid gap-6 grid-rows-7 w-full h-full overflow-hidden">
+          <div className="flex place-items-center row-span-1 bg-red-200 pengiriman-card">
             <div className="w-full h-full">
               <FilterPelanggan filterData={setDataFilter}></FilterPelanggan>
             </div>
           </div>
-          <div className="row-span-8 grid grid-cols-1 gap-2 overflow-y-auto">
+          <div className="row-span-6 flex flex-col gap-3 overflow-y-auto pengiriman-card">
             {displayData.length === 0 ? (
               <p className="text-center text-gray-500">Tidak ada data</p>
             ) : (
@@ -38,7 +35,7 @@ function Pelanggan() {
                   <li className="col-span-3">nama: {item.nama_pelanggan}</li>
                   <li className="col-span-5">nama paket: {item.nama_paket}</li>
                   <li className="col-span-4">
-                    asal pengiriman: {item.asal_pengiriman}
+                    7 asal pengiriman: {item.asal_pengiriman}
                   </li>
                   <li className="col-span-4">
                     tujuan pengiriman: {item.tujuan_pengiriman}

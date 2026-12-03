@@ -37,17 +37,14 @@ function Laporan() {
         id="Container-report"
       >
         <div className="w-full h-full" id="report">
-          <div
-            className="grid gap-6 grid-rows-9 w-full h-full"
-            id="pengiriman-card"
-          >
-            <div className="row-span-4">
+          <div className="grid gap-6 grid-rows-8 w-full h-full">
+            <div className="row-span-3 report-card">
               <FilterReport
                 filterData={setFilterData}
                 setLoading={setLoading}
               />
             </div>
-            <div className="row-span-5 grid grid-cols-2 gap-4 overflow-auto">
+            <div className="row-span-5 grid grid-cols-2 gap-4 overflow-auto report-card">
               {filterData &&
               "jumlah" in filterData &&
               filterData.jumlah.length > 0 ? (

@@ -45,30 +45,33 @@ export const FilterPelanggan = ({ filterData }: any): React.JSX.Element => {
   return (
     <>
       <div className="w-full h-full">
-        <form onSubmit={handleFilterData} className="grid grid-colsd-7">
+        <form
+          onSubmit={handleFilterData}
+          className="flex flex-col gap-2 w-full h-full"
+        >
           <div className="flex justify-around gap-2 col-span-6">
-            <label htmlFor="">
+            <label htmlFor="" className="flex gap-3">
               nama pengirim
               <input
                 type="text"
                 onChange={(e) => setNamaPengirim(e.target.value)}
               />
             </label>
-            <label htmlFor="">
+            <label htmlFor="" className="flex gap-3">
               nama paket
               <input
                 type="text"
                 onChange={(e) => setNamaPaket(e.target.value)}
               />
             </label>
-            <label htmlFor="">
+            <label htmlFor="" className="flex gap-3">
               asal kota
               <input
                 type="text"
                 onChange={(e) => setAsalKota(e.target.value)}
               />
             </label>
-            <label htmlFor="">
+            <label htmlFor="" className="flex gap-3">
               tujuan kota
               <input
                 type="text"
@@ -84,7 +87,10 @@ export const FilterPelanggan = ({ filterData }: any): React.JSX.Element => {
               <option value="30">30 hari</option>
             </select>
           </div> */}
-          <button type="submit" className="w-70 h-10 bg-red-200 col-span-1">
+          <button
+            type="submit"
+            className="w-70 h-10 bg-red-200 col-span-1 button-form"
+          >
             filter
           </button>
         </form>

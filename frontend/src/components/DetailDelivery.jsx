@@ -9,7 +9,7 @@ function DetailDelivery({
 }) {
   return (
     <>
-      <div className="col-span-1">
+      <div className="col-span-1 delivery-card">
         <div>
           <h1 className="text-xl font-bold">detail</h1>
         </div>

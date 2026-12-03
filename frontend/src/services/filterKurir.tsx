@@ -41,7 +41,7 @@ export const FilterKurir = ({ filterData }: any): React.JSX.Element => {
   return (
     <>
       <div className="w-full h-full">
-        <form onSubmit={handleFilterData} className="grid grid-colsd-8">
+        <form onSubmit={handleFilterData} className="flex flex-col gap-3">
           <div className="flex justify-around gap-2 col-span-7">
             <label htmlFor="">
               nama kurir
@@ -86,7 +86,10 @@ export const FilterKurir = ({ filterData }: any): React.JSX.Element => {
               />
             </label>
           </div>
-          <button type="submit" className="w-70 h-10 bg-red-200 col-span-1">
+          <button
+            type="submit"
+            className="w-70 h-10 bg-red-200 col-span-1 button-form"
+          >
             filter
           </button>
         </form>

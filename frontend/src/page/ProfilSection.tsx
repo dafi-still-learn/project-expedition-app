@@ -7,7 +7,7 @@ function ProfilPage() {
         className="w-screen h-screen overflow-auto"
         id="Container-customer"
       >
-        <div id="profil">
+        <div>
           <h1>data profil</h1>
           <div>
             <h1>FOTO DIRI</h1>
@@ -35,7 +35,7 @@ function ProfilPage() {
           </div>
         </div>
         <div>
-          <button>edit profil</button>
+          <button className="button-form">edit profil</button>
         </div>
       </section>
     </>

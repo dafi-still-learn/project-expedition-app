@@ -51,7 +51,9 @@ export const ProfilPage = ({ setClose }: any): React.JSX.Element => {
           <h1>{jabatan_sekarang}</h1>
         </div>
 
-        <button onClick={() => setClose(false)}>tutup</button>
+        <button onClick={() => setClose(false)} className="button-form">
+          tutup
+        </button>
       </div>
     </>
   );

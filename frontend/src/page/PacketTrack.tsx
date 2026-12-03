@@ -55,11 +55,8 @@ function Lacak_paket() {
     <>
       <section className="w-screen h-screen" id="Container-track-packet">
         <div className="w-full h-full" id="track-packet">
-          <div
-            className="grid gap-6 grid-rows-5 w-full h-full"
-            id="pengiriman-card"
-          >
-            <div className="grid row-span-4">
+          <div className="grid gap-6 grid-rows-5 w-full h-full">
+            <div className="grid row-span-4 packet-tracker-card">
               <div id="list-pengiriman">
                 <PackageMapTracker
                   lokasiAsal={lokasiAsal}
@@ -70,7 +67,7 @@ function Lacak_paket() {
             <div className="row-span-1 grid grid-cols-2 gap-2">
               <form
                 action=""
-                className="p-100 border-black-200 grid grid-rows-2col-span-1 p-100 rounded-xl"
+                className="p-100 border-black-200 grid grid-rows-2col-span-1 p-100 rounded-xl packet-tracker-card"
                 onSubmit={handleDataResi}
               >
                 <label
@@ -87,12 +84,12 @@ function Lacak_paket() {
                 </label>
                 <button
                   type="submit"
-                  className="bg-blue-200 row-span-1 w-30 h-10 cursor-pointer"
+                  className="bg-blue-200 row-span-1 w-30 h-10 cursor-pointer button-form"
                 >
                   kirim
                 </button>
               </form>
-              <div className="col-span-1">
+              <div className="col-span-1 packet-tracker-card">
                 <h1>hasil pencarian:</h1>
                 {loading ? (
                   <p>sedang mencari data paket...</p>

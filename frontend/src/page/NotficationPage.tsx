@@ -8,7 +8,10 @@ export const NotificationPage = ({ setClose }: any): React.JSX.Element => {
         <h1 className="row-span-1">notifkasi</h1>
 
         <ul className="row-span-8 overflow-y-auto p-2"></ul>
-        <button onClick={() => setClose(false)} className="row-span-1">
+        <button
+          onClick={() => setClose(false)}
+          className="row-span-1 button-form"
+        >
           tutup
         </button>
       </div>

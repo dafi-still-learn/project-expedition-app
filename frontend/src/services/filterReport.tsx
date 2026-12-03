@@ -97,10 +97,7 @@ export const FilterReport = ({
             </select>
           </div>
 
-          <button
-            type={"submit"}
-            className="w-60 h-10 bg-red-200 cursor-pointer"
-          >
+          <button type={"submit"} className="button-form">
             filter
           </button>
         </form>

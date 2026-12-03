@@ -19,16 +19,16 @@ function Pembayaran() {
     <>
       <section className="w-screen h-screen" id="Container-payment">
         <div
-          className="grid gap-6 grid-rows-12 w-full h-full overflow-auto"
+          className="grid gap-6 grid-rows-7 w-full h-full overflow-auto"
           id="payment-card"
         >
-          <div className="row-span-2 rounded-xl" id="filter-payment">
+          <div className="row-span-1 rounded-xl" id="filter-payment">
             <div className="w-full h-full">
               <FilterPembayaran filterData={setDataFilter}></FilterPembayaran>
             </div>
           </div>
           <div
-            className="row-span-10 flex flex-col gap-3 overflow-y-auto rounded-xl"
+            className="row-span-6 flex flex-col gap-3 overflow-y-auto rounded-xl"
             id="payment-item"
           >
             {dataPelanggan.map((item: any) => {

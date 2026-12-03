@@ -43,43 +43,46 @@ export const FilterPembayaran = ({ filterData }: any): React.JSX.Element => {
       <div className="w-full h-full">
         <form onSubmit={handleFilterData} className="grid grid-colsd-8">
           <div className="flex justify-around gap-2 col-span-6">
-            <label htmlFor="">
+            <label htmlFor="" className="flex gap-3">
               nama pembayar
               <input
                 type="text"
                 onChange={(e) => setPihakPembayaran(e.target.value)}
               />
             </label>
-            <label htmlFor="">
+            {/* <label htmlFor="">
               <input
                 type="text"
                 onChange={(e) => setTanggalPembayaran(e.target.value)}
               />
-            </label>
-            <label htmlFor="">
+            </label> */}
+            <label htmlFor="" className="flex gap-3">
               tipe paket
               <input
                 type="text"
                 onChange={(e) => setNominalPembayaran(e.target.value)}
               />
             </label>
-            <label htmlFor="">
+            <label htmlFor="" className="flex gap-3">
               asal kota
               <input
                 type="text"
                 onChange={(e) => setMetodePembayaran(e.target.value)}
               />
             </label>
-          </div>
-          <div className="col-span-1">
-            <select name="" id="" onChange={(e) => setWaktu(e.target.value)}>
+            <select
+              name=""
+              id=""
+              onChange={(e) => setWaktu(e.target.value)}
+              className="col-span-2"
+            >
               <option value="3">3 hari</option>
               <option value="7">7 hari</option>
               <option value="14">14 hari</option>
               <option value="30">30 hari</option>
             </select>
           </div>
-          <button type="submit" className="w-70 h-10 bg-red-200 col-span-1">
+          <button type="submit" className="button-form">
             filter
           </button>
         </form>

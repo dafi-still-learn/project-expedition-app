@@ -19,7 +19,7 @@ def check_pelanggan(db: Session, nama_pelanggan, nomor_hp):
 
 def get_data_all_pelanggan(db: Session):
     try:
-        rows =  db.execute(select(Pelanggan.id, Pelanggan.nama_pelanggan, Pelanggan.nomor_hp, Pelanggan.nama_paket, Pelanggan.asal_pengiriman,Pelanggan.tujuan_pengiriman, Pelanggan.pengirimn, Pelanggan.jumlah_paket, Pelanggan.harga_paket)).mappings().all()
+        rows =  db.execute(select(Pelanggan.id, Pelanggan.nama_pelanggan, Pelanggan.nomor_hp, Pelanggan.nama_paket, Pelanggan.asal_pengiriman,Pelanggan.tujuan_pengiriman, Pelanggan.jumlah_paket, Pelanggan.harga_paket)).mappings().all()
 
         return rows
     # [{c.key: getattr(row, c.key) for c in inspect(row).mapper.column_attrs} for row in rows]

@@ -19,7 +19,7 @@ function Buat_pengiriman(): React.JSX.Element {
   const [nomorHpPengirim, setNomorHpPengirimD] = useState<string>("");
   const [nomorHpPenerima, setNomorHpPenerimaD] = useState<string>("");
 
-  const [tanggalPengiriman, setTfullanggalPengirimanD] = useState<string>("");
+  const [tanggalPengiriman, setTanggalPengirimanD] = useState<string>("");
   const [tanggalSampai, setTanggalSampaiD] = useState<string>("");
   const [hargaPengiriman, setHargaPengirimanD] = useState<string>("");
 
@@ -123,7 +123,7 @@ function Buat_pengiriman(): React.JSX.Element {
                     <EstimasiWaktuPengiriman
                       jarak={jarak}
                       jalur={jalur}
-                      setTanggalPengiriman={setHargaPengirimanD}
+                      setTanggalPengiriman={setTanggalPengirimanD}
                       setTanggalSampai={setTanggalSampaiD}
                     />
                   )}

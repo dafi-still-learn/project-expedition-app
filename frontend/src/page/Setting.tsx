@@ -21,7 +21,7 @@ function Setting({ onClose }: any) {
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/50 items-center justify-center flex">
+      <div className="fixed inset-0 bg-black/50 items-center justify-center flex z-9999">
         <div
           className="grid grid-cols-3 gap-3 bg-amber-300"
           id="container-setting"

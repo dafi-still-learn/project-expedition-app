@@ -11,6 +11,7 @@ from app.users.router_profil import router_profil
 from app.customers.router_customers import router_customers
 from app.wilayah.router import router_wilayah
 from app.report.router_report import router_report
+from app.mitra.router_mitra import router_mitra
 
 from app.filter.delivery.router_delivery import router_delivery
 from app.filter.pelanggan.pelanggan_router import router_pelanggan
@@ -44,6 +45,7 @@ app.include_router(router_pembayaran)
 app.include_router(router_kurir)
 app.include_router(router_export_data)
 app.include_router(router_privacy_security)
+app.include_router(router_mitra)
 
 app.add_middleware(
     CORSMiddleware,

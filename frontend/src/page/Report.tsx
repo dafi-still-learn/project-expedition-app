@@ -33,18 +33,18 @@ function Laporan() {
   return (
     <>
       <section
-        className="w-screen h-screen overflow-auto"
+        className="w-screen h-screen overflow-hidden"
         id="Container-report"
       >
         <div className="w-full h-full" id="report">
-          <div className="grid gap-6 grid-rows-8 w-full h-full">
+          <div className="grid gap-6 grid-rows-8 w-full h-full overflow-hidden">
             <div className="row-span-3 report-card">
               <FilterReport
                 filterData={setFilterData}
                 setLoading={setLoading}
               />
             </div>
-            <div className="row-span-5 grid grid-cols-2 gap-4 overflow-auto report-card">
+            <div className="row-span-5 grid grid-cols-2 gap-4 overflow-y-auto report-card">
               {filterData &&
               "jumlah" in filterData &&
               filterData.jumlah.length > 0 ? (

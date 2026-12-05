@@ -1,0 +1,183 @@
+import React, { useState, useEffect, FormEvent } from "react";
+import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
+import { postDataKurir } from "../services/dataKurir";
+import { ConfirmPay } from "./ConfirmPay";
+import { HandlePembayaran } from "../services/MetodePembayaran";
+import { useAuth } from "../auth/AuthContext";
+
+type FormDeliveryProps = {
+  setNameD: (value: string) => void;
+  setJalurKurirD: (value: string) => void;
+  setDaerahKurirD: (value: string) => void;
+  setStatusKurirD: (value: string) => void;
+  setNomorHpKurirD: (value: string) => void;
+  setAlamatKurirD: (value: string) => void;
+};
+
+function FormMakeKurir({
+  setNameD,
+  setJalurKurirD,
+  setDaerahKurirD,
+  setStatusKurirD,
+  setNomorHpKurirD,
+  setAlamatKurirD,
+}: FormDeliveryProps): React.JSX.Element {
+  const [handleConfirm, setHandleConfirm] = useState<boolean>(false);
+  const [handlePayment, setHandelPayment] = useState<boolean>(false);
+
+  const [name, setName] = useState<string>("");
+  const [jalur, setJalurKurir] = useState<string>("");
+  const [daerah, setDaerahKurir] = useState<string>("");
+  const [status, setStatusKurir] = useState<string>("");
+  const [nomorHP, setNomorHpKurir] = useState<string>("");
+  const [alamat, setAlamatKurir] = useState<string>("");
+
+  const [idDaerahKurir, setIdDaerahKurir] = useState<string>("");
+  const [idAlamatKurir, setIdAlamatKurir] = useState<string>("");
+
+  const { token } = useAuth();
+
+  // console.log("isi dari jarak", jarak);
+  useEffect(() => {
+    setNameD(name);
+    setJalurKurirD(jalur);
+    setDaerahKurirD(daerah);
+    setStatusKurirD(status);
+    setNomorHpKurirD(nomorHP);
+    setAlamatKurirD(alamat);
+  }, [name, jalur, daerah, status, alamat]);
+
+  const handleDataPengiriman = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (
+      name == "" ||
+      jalur == "" ||
+      daerah == "" ||
+      status == "" ||
+      nomorHP == "" ||
+      alamat == ""
+    ) {
+      console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
+    } else {
+      try {
+        const result = await postDataKurir(
+          token,
+          name,
+          jalur,
+          daerah,
+          status,
+          nomorHP,
+          alamat,
+        );
+
+        console.log("ini isi dari data pengiriman ", result);
+        setHandleConfirm(true);
+      } catch (err) {
+        throw err;
+      }
+    }
+  };
+
+  // UNTUK TOMBOL YANG MENGATUR MEMASTIKAN BAHWA PEMERITAHUAN PENGISIAN DATA TELAH DIBACA OLEH USER
+  const handleConfirmToggle = () => {
+    setHandleConfirm(false);
+  };
+  // UNTUK TOMBOL YANG MEMASITKAN BAHWA USER SETUJU KE TAHAP SELANJUTNYA YAITU PEMBAYARAN DAN METODE NYA
+  const handleConfirmTogglePay = () => {
+    setHandleConfirm(false);
+    setHandelPayment(true);
+  };
+
+  const handleConfirmPayment = () => {
+    setHandelPayment(false);
+  };
+
+  return (
+    <>
+      <div className="h-full w-full row-span-14">
+        <form
+          action=""
+          className="flex flex-col gap-10"
+          id="form-packet"
+          onSubmit={handleDataPengiriman}
+        >
+          <div className="flex flex-col gap-6">
+            <label htmlFor="packet-name" className="flex flex-col">
+              nama kurir
+              <input
+                type="text"
+                name="packet-name"
+                id=""
+                placeholder="enter name packet"
+                onChange={(e) => setName(e.target.value)}
+              />
+            </label>
+            <label htmlFor="packet-pengirim" className="flex flex-col">
+              jalur kurir
+              <input
+                type="text"
+                name="packet-pengirim"
+                id=""
+                placeholder="enter name pengirim"
+                onChange={(e) => setJalurKurir(e.target.value)}
+              />
+            </label>
+            <label htmlFor="packet-jenis" className="flex flex-col">
+              daerah kurir
+              <OnInputWilayah
+                setName={setDaerahKurir}
+                setIdDaerah={setIdDaerahKurir}
+              />
+            </label>
+            <label htmlFor="packet-jumlah" className="flex flex-col">
+              status kurir
+              <select
+                name=""
+                id=""
+                onChange={(e) => setStatusKurir(e.target.value)}
+              >
+                <option value="paruh waktu">paruh waktu</option>
+                <option value="waktu penuh">waktu penuh</option>
+                <option value="kontrak">kontrak</option>
+                <option value="harian">harian</option>
+              </select>
+            </label>
+
+            <label htmlFor="packet-berat" className="flex flex-col">
+              nomor hp kurir
+              <input
+                type="text"
+                name="packet-berat"
+                id=""
+                placeholder="enter name packet"
+                onChange={(e) => setNomorHpKurir(e.target.value)}
+              />
+            </label>
+            <label htmlFor="packet-nomorHp-pengirim" className="flex flex-col">
+              alamat kurir
+              <OnInputWilayah
+                setName={setAlamatKurir}
+                setIdDaerah={setIdAlamatKurir}
+              />
+            </label>
+          </div>
+          <button type="submit" className="w-[200px] h-[50px] button-form">
+            daftar kurir
+          </button>
+        </form>
+      </div>
+      {handleConfirm && (
+        <ConfirmPay
+          onConfirm={handleConfirmToggle}
+          onConfirmPay={handleConfirmTogglePay}
+        />
+      )}
+
+      {handlePayment && (
+        <HandlePembayaran onConfirmPembayaran={handleConfirmPayment} />
+      )}
+    </>
+  );
+}
+export default FormMakeKurir;

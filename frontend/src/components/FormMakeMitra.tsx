@@ -36,7 +36,7 @@ function FormMakeMitra({
     setAlamatMitraD(alamatMitra);
     setJumlahKaryawanMitraD(jumlahKaryawan);
     setStatusMitraD(statusMitra);
-  }, [nameWilayah, alamatMitra, jumlahKaryawan, jumlahKendaraan, statusMitra]);
+  }, [nameWilayah, alamatMitra, jumlahKaryawan, statusMitra]);
 
   const handleDataPengiriman = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

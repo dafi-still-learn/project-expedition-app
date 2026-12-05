@@ -21,7 +21,6 @@ function Buat_mitra(): React.JSX.Element {
                 setNameWilayahMitraD={setNameWilayahD}
                 setAlamatMitraD={setAlamatMitraD}
                 setJumlahKaryawanMitraD={setJumlahKaryawanMitraD}
-                setJumlahKendaraanMitraD={setJumlahKendaraanMitraD}
                 setStatusMitraD={setStatusMitraD}
               />
             </div>

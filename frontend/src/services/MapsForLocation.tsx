@@ -2,14 +2,13 @@
 import React, { memo, useMemo, useEffect, useRef, useState } from "react";
 
 import { useGetDataLocation } from "../hooks/useGetDataLocation";
-=import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 // import "leaflet-routing-machine";
 // import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
 
 delete L.Icon.Default.prototype._getIconUrl;
-
 
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:

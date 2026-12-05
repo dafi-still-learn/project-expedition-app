@@ -113,15 +113,27 @@ function FormMakeKurir({
                 onChange={(e) => setName(e.target.value)}
               />
             </label>
-            <label htmlFor="packet-pengirim" className="flex flex-col">
+            <label htmlFor="packet-jumlah" className="flex flex-col">
               jalur kurir
-              <input
-                type="text"
-                name="packet-pengirim"
+              <select
+                name=""
                 id=""
-                placeholder="enter name pengirim"
                 onChange={(e) => setJalurKurir(e.target.value)}
-              />
+              >
+                <option value="motor">motor</option>
+                <option value="mobil">mobil</option>
+                <option value="truck box">truck box</option>
+                <option value="truck kontainer">truck kontainer</option>
+                <option value="truck kontainer terbuka">
+                  truck kontainer terbuka
+                </option>
+                <option value="speed boat">speed boat</option>
+                <option value="motor air">motor air</option>
+                <option value="kapal ferry">kapal ferry</option>
+                <option value="kapal container">kapal kontainer</option>
+                <option value="pesawat komersial">pesawat komersial</option>
+                <option value="pesawat kargo">pesawat kargo</option>
+              </select>
             </label>
             <label htmlFor="packet-jenis" className="flex flex-col">
               daerah kurir
@@ -156,9 +168,9 @@ function FormMakeKurir({
             </label>
             <label htmlFor="packet-nomorHp-pengirim" className="flex flex-col">
               alamat kurir
-              <OnInputWilayah
-                setName={setAlamatKurir}
-                setIdDaerah={setIdAlamatKurir}
+              <input
+                type="text"
+                onChange={(e) => setAlamatKurir(e.target.value)}
               />
             </label>
           </div>

@@ -10,11 +10,11 @@ export const postDataMitra = async (
 ) => {
   try {
     const response = await baseURL.post(
-      "/packet/input_packet",
+      "/mitra/input_mitra",
       {
         nama_wilayah_mitra: nameWilayah,
         alamat_mitra: alamatMitra,
-        jumlah_karyawan_mitra: jumlahKaryawan,
+        jumlah_karyawan_mitra: parseInt(jumlahKaryawan, 10) || 0,
         status_mitra: statusMitra,
         id_wilayah_mitra: idWilayah,
       },
@@ -26,9 +26,10 @@ export const postDataMitra = async (
       },
     );
 
-    console.log("INI ISI RESPONSE DARI PENGIRIMNA PAKET", response);
+    console.log("INI ISI RESPONSE DARI PENGIRIMAN MITRA", response);
     return response;
   } catch (err) {
-    console.log("TERJADI ERROR KETIKA MENGIRIM DATA PAKET KE BACKEND", err);
+    console.log("TERJADI ERROR KETIKA MENGIRIM DATA MITRA KE BACKEND", err);
+    throw err;
   }
 };

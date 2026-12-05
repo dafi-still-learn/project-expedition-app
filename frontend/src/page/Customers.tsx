@@ -35,7 +35,7 @@ function Pelanggan() {
                   <li className="col-span-3">nama: {item.nama_pelanggan}</li>
                   <li className="col-span-5">nama paket: {item.nama_paket}</li>
                   <li className="col-span-4">
-                    7 asal pengiriman: {item.asal_pengiriman}
+                    asal pengiriman: {item.asal_pengiriman}
                   </li>
                   <li className="col-span-4">
                     tujuan pengiriman: {item.tujuan_pengiriman}

@@ -7,6 +7,7 @@ class WilayahMitra(Base):
     
     id = Column(BigInteger, primary_key=True, index=True)
     nama_wilayah_mitra = Column(String, nullable=False)
+    alamat_mitra = Column(String, nullable=False)
     tanggal_buat_mitra = Column(DateTime, nullable=False)
     latitude_mitra = Column(Numeric(10, 6), nullable=False)
     longitude_mitra = Column(Numeric(10, 6), nullable=False)

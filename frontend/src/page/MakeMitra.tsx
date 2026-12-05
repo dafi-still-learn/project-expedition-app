@@ -31,7 +31,7 @@ function Buat_mitra(): React.JSX.Element {
             id="detail-make-delivery"
           >
             <div className="row-span-10">
-              <h1>detail packet</h1>
+              <h1>Detail Data Mitra</h1>
               <ul className="flex flex-col gap-4">
                 <li>
                   <h1>NAMA WILAYAH MITRA:</h1>

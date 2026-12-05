@@ -2,7 +2,6 @@ from pydantic import BaseModel
 from datetime import datetime
 
 waktu_registrasi_mitra = datetime.now()
-status_mitra = "daerah"
 
 class Mitra(BaseModel):
     nama_wilayah_mitra: str
@@ -13,6 +12,6 @@ class Mitra(BaseModel):
     longitude_mitra: float
     jumlah_karyawan_mitra: int
     jumlah_kendaraan_mitra: int
-    status_mitra: str = status_mitra
+    status_mitra: str
     
-    id_wilayah_mitra = str
+    id_wilayah_mitra: str

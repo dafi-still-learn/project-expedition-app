@@ -9,7 +9,6 @@ type FormDeliveryProps = {
   setNameWilayahMitraD: (value: string) => void;
   setAlamatMitraD: (value: string) => void;
   setJumlahKaryawanMitraD: (value: string) => void;
-  setJumlahKendaraanMitraD: (value: string) => void;
   setStatusMitraD: (value: string) => void;
 };
 
@@ -17,7 +16,6 @@ function FormMakeMitra({
   setNameWilayahMitraD,
   setAlamatMitraD,
   setJumlahKaryawanMitraD,
-  setJumlahKendaraanMitraD,
   setStatusMitraD,
 }: FormDeliveryProps): React.JSX.Element {
   const [handleConfirm, setHandleConfirm] = useState<boolean>(false);
@@ -26,7 +24,6 @@ function FormMakeMitra({
   const [nameWilayah, setNameWilayahMitra] = useState<string>("");
   const [alamatMitra, setAlamatMitra] = useState<string>("");
   const [jumlahKaryawan, setJumlahKaryawanMitra] = useState<string>("");
-  const [jumlahKendaraan, setJumlahKendaraanMitra] = useState<string>("");
   const [statusMitra, setStatusMitra] = useState<string>("");
 
   const [idWilayahMitra, setIdWilayahMitra] = useState<string>("");
@@ -38,7 +35,6 @@ function FormMakeMitra({
     setNameWilayahMitraD(nameWilayah);
     setAlamatMitraD(alamatMitra);
     setJumlahKaryawanMitraD(jumlahKaryawan);
-    setJumlahKendaraanMitraD(jumlahKendaraan);
     setStatusMitraD(statusMitra);
   }, [nameWilayah, alamatMitra, jumlahKaryawan, jumlahKendaraan, statusMitra]);
 
@@ -49,7 +45,6 @@ function FormMakeMitra({
       nameWilayah == "" ||
       alamatMitra == "" ||
       jumlahKaryawan == "" ||
-      jumlahKendaraan == "" ||
       statusMitra == "" ||
       idWilayahMitra == ""
     ) {
@@ -61,7 +56,6 @@ function FormMakeMitra({
           nameWilayah,
           alamatMitra,
           jumlahKaryawan,
-          jumlahKendaraan,
           statusMitra,
           idWilayahMitra,
         );
@@ -125,16 +119,7 @@ function FormMakeMitra({
                 onChange={(e) => setJumlahKaryawanMitra(e.target.value)}
               />
             </label>
-            <label htmlFor="packet-pengirim" className="flex flex-col">
-              jumlah kendaraan mitra
-              <input
-                type="text"
-                name="packet-pengirim"
-                id=""
-                placeholder="enter name pengirim"
-                onChange={(e) => setJumlahKendaraanMitra(e.target.value)}
-              />
-            </label>
+
             <label htmlFor="packet-jumlah" className="flex flex-col">
               status mitra
               <select

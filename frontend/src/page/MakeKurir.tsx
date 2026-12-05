@@ -32,7 +32,7 @@ function Buat_kurir(): React.JSX.Element {
             id="detail-make-delivery"
           >
             <div className="row-span-10">
-              <h1>detail data kurir</h1>
+              <h1>Detail Data Kurir</h1>
               <ul className="flex flex-col gap-4">
                 <li>
                   <h1>NAMA PAKET:</h1>

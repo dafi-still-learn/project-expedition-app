@@ -5,7 +5,6 @@ export const postDataMitra = async (
   nameWilayah: string,
   alamatMitra: string,
   jumlahKaryawan: string,
-  jumlahKendaraan: string,
   statusMitra: string,
   idWilayah: string,
 ) => {
@@ -16,7 +15,6 @@ export const postDataMitra = async (
         nama_wilayah_mitra: nameWilayah,
         alamat_mitra: alamatMitra,
         jumlah_karyawan_mitra: jumlahKaryawan,
-        jumlah_kendarann_mitra: jumlahKendaraan,
         status_mitra: statusMitra,
         id_wilayah_mitra: idWilayah,
       },

@@ -88,11 +88,11 @@ const Pengiriman = () => {
             {/* detail yang muncul setelah item dipilih */}
             <DetailDelivery
               id={selectedItem?.id}
-              nama={selectedItem?.nama_pelanggan}
+              nama={selectedItem?.nama_pengirim}
               nama_paket={selectedItem?.nama_paket}
               asal_paket={selectedItem?.asal_paket}
               tujuan_paket={selectedItem?.tujuan_paket}
-              harga_paket={selectedItem?.harga_paket}
+              harga_paket={selectedItem?.harga_pengiriman}
               jumlah_paket={selectedItem?.jumlah_paket}
             />
           </div>

@@ -243,15 +243,19 @@ function FormDelivery({
                 onChange={(e) => setPengirim(e.target.value)}
               />
             </label>
-            <label htmlFor="packet-jenis" className="flex flex-col">
-              jenis paket
-              <input
-                type="text"
-                name="packet-jenis"
+            <label htmlFor="packet-mitra" className="flex flex-col">
+              jenis pengiriman
+              <select
+                name="packet-mitra"
                 id=""
-                placeholder="enter jenis packet"
                 onChange={(e) => setJenis(e.target.value)}
-              />
+              >
+                <option value="mesin">Mesin</option>
+                <option value="pangan">Pangan</option>
+                <option value="komoditi">Komoditi</option>
+                <option value="makanan">Makanan</option>
+                <option value="kendaraan">Kendaraan</option>
+              </select>
             </label>
             <label htmlFor="packet-jumlah" className="flex flex-col">
               jumlah paket

@@ -2,12 +2,14 @@ import React from "react";
 import { DiagramLine } from "../components/DiagramLine";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
 import { useGetDataPelanggan } from "../hooks/useGetDataPelanggan";
+import { useGetDataKurir } from "../hooks/useGetDataKurir";
 
 import DiagramMultiLineFinansial from "../components/DiagramMultiLinFinansial";
 
 export const DiagramLineReport = (): React.JSX.Element => {
   const { dataPaket } = useGetDataPaket();
   const { dataPelanggan } = useGetDataPelanggan();
+  const { dataKurir } = useGetDataKurir();
 
   const harga_pengiriman = Array.isArray(
     dataPaket.map((item) => item.harga_pengiriman),
@@ -20,8 +22,26 @@ export const DiagramLineReport = (): React.JSX.Element => {
       })
     : [];
 
+  const id_pengiriman = Array.isArray(dataPaket)
+    ? dataPaket.map((p: any) => {
+        const raw = p ?? "";
+        console.log("data raw ", raw.id);
+
+        return raw.id;
+      })
+    : [];
+
   const id_pelanggan = Array.isArray(dataPelanggan)
     ? dataPelanggan.map((p: any) => {
+        const raw = p ?? "";
+        console.log("data raw ", raw.id);
+
+        return raw.id;
+      })
+    : [];
+
+  const id_kurir = Array.isArray(dataKurir)
+    ? dataKurir.map((p: any) => {
         const raw = p ?? "";
         console.log("data raw ", raw.id);
 
@@ -37,6 +57,7 @@ export const DiagramLineReport = (): React.JSX.Element => {
           labels={dataPaket.map((item) =>
             new Date(item.tanggal_pengiriman).toLocaleDateString("id-ID"),
           )}
+          titleChart={"jumlah uang pengiriman"}
         />
       </div>
       <div className="shadow-lg">
@@ -45,18 +66,24 @@ export const DiagramLineReport = (): React.JSX.Element => {
           labels={dataPaket.map((item) =>
             new Date(item.tanggal_pengiriman).toLocaleDateString("id-ID"),
           )}
+          titleChart={"jumlah pelanggan"}
         />
       </div>
       <div className="shadow-lg">
         <DiagramLine
-          data={harga_pengiriman}
-          labels={dataPaket.map((item) =>
-            new Date(item.tanggal_pengiriman).toLocaleDateString("id-ID"),
+          data={id_kurir}
+          labels={dataKurir.map((item) =>
+            new Date(item.waktu_registrasi_kurir).toLocaleDateString("id-ID"),
           )}
+          titleChart={"jumlah kurir"}
         />
       </div>
       <div className="shadow-lg">
-        <DiagramMultiLineFinansial />
+        <DiagramMultiLineFinansial
+          dataPengiriman={id_pengiriman}
+          dataPelanggan={id_pelanggan}
+          dataKurir={id_kurir}
+        />
       </div>
     </>
   );

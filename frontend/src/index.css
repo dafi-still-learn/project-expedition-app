@@ -271,13 +271,15 @@ body {
   top: 50%;
 }
 
-.kurir-card-detail {
+.kurir-card-detail,
+.pengiriman-card-detail {
   padding: 20px;
   background-color: var(--color-primary);
   border: 2px solid black;
 }
 
-.kurir-card-detail li {
+.kurir-card-detail li,
+.pengiriman-card-detail li {
   color: white;
 }
 

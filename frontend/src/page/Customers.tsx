@@ -30,7 +30,10 @@ function Pelanggan() {
               <p className="text-center text-gray-500">Tidak ada data</p>
             ) : (
               displayData.map((item) => (
-                <ul key={item.id} className="grid grid-cols-22 cursor-pointer">
+                <ul
+                  key={item.id}
+                  className="grid grid-cols-22 cursor-pointer pengiriman-card-detail"
+                >
                   <li className="col-span-2">paket: {item.id}</li>
                   <li className="col-span-3">nama: {item.nama_pelanggan}</li>
                   <li className="col-span-5">nama paket: {item.nama_paket}</li>

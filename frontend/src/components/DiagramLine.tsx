@@ -5,10 +5,12 @@ import { useGetDataPaket } from "../hooks/useGetDataPaket";
 type DiagramLineProps = {
   labels: any;
   data: any;
+  titleChart: any;
 };
 export const DiagramLine = ({
   labels,
   data,
+  titleChart,
 }: DiagramLineProps): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -26,7 +28,7 @@ export const DiagramLine = ({
       labels: labels,
       datasets: [
         {
-          label: "grafik pemasukkan",
+          label: titleChart,
           data: data,
           borderColor: "rgb(75, 192, 192)",
           tension: 0.1,

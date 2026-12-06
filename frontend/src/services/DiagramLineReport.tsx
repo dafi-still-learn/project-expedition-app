@@ -11,6 +11,11 @@ export const DiagramLineReport = (): React.JSX.Element => {
   const { dataPelanggan } = useGetDataPelanggan();
   const { dataKurir } = useGetDataKurir();
 
+  const diagramDataPaket = localStorage.getItem("paketDiagram");
+  const diagramDataPelanggan = localStorage.getItem("pelangganDiagram");
+  const diagramDataPembayaran = localStorage.getItem("pembayaranDiagram");
+  const diagramDataKurir = localStorage.getItem("kurirDiagram");
+
   const harga_pengiriman = Array.isArray(
     dataPaket.map((item) => item.harga_pengiriman),
   )
@@ -55,6 +60,7 @@ export const DiagramLineReport = (): React.JSX.Element => {
             new Date(item.tanggal_pengiriman).toLocaleDateString("id-ID"),
           )}
           titleChart={"jumlah uang pengiriman"}
+          typeChart={diagramDataPaket}
         />
       </div>
       <div className="shadow-lg">
@@ -64,6 +70,7 @@ export const DiagramLineReport = (): React.JSX.Element => {
             new Date(item.tanggal_pengiriman).toLocaleDateString("id-ID"),
           )}
           titleChart={"jumlah pelanggan"}
+          typeChart={diagramDataPelanggan}
         />
       </div>
       <div className="shadow-lg">
@@ -73,6 +80,7 @@ export const DiagramLineReport = (): React.JSX.Element => {
             new Date(item.waktu_registrasi_kurir).toLocaleDateString("id-ID"),
           )}
           titleChart={"jumlah kurir"}
+          typeChart={diagramDataKurir}
         />
       </div>
       <div className="shadow-lg">

@@ -6,11 +6,13 @@ type DiagramLineProps = {
   labels: any;
   data: any;
   titleChart: any;
+  typeChart: any;
 };
 export const DiagramLine = ({
   labels,
   data,
   titleChart,
+  typeChart,
 }: DiagramLineProps): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -42,7 +44,7 @@ export const DiagramLine = ({
     };
 
     const chart = new Chart(canvas, {
-      type: "line",
+      type: typeChart,
       data: dataChart,
       options: options,
     });

@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from "react";
-
 import "../css/Setting.css";
+import "../index.css";
+
 import { ProfilPage } from "../settings/ProfilSettings";
 import { PrivacySecurity } from "../settings/PrivasiSecuritySettings";
 import { ExportData } from "../settings/ExportDataSettings";
 import { Theme } from "../settings/ThemeSettings";
 import { DataDiagram } from "../settings/DataDiagramSettings";
+
+import EditProfil from "../components/EditProfil";
 
 function Setting({ onClose }: any) {
   const [openEditProfil, setOpenEditProfil] = useState<boolean>(true);
@@ -14,14 +17,22 @@ function Setting({ onClose }: any) {
   const [openTheme, setOpenTheme] = useState<boolean>(false);
   const [openSourceDiagram, setOpenSourceDiagram] = useState<boolean>(false);
 
+  const [openEditProfilPage, setOpenEditProfilPage] = useState<boolean>(false);
+
   const save = () => {
     // Simpan tema ke localStorage (sudah di handle di useEffect)
     onClose();
   };
 
+  const handleToggleEditProfil = () => {
+    setOpenEditProfilPage(true);
+  };
+
   return (
     <>
       <div className="fixed inset-0 bg-black/50 items-center justify-center flex z-9999">
+        {openEditProfilPage && <EditProfil />}
+
         <div
           className="grid grid-cols-3 gap-3 bg-amber-300"
           id="container-setting"
@@ -106,7 +117,9 @@ function Setting({ onClose }: any) {
             className="col-span-2 shadow-lg w-full h-full grid grid-rows-10"
             id="setting-detail"
           >
-            {openEditProfil && <ProfilPage />}
+            {openEditProfil && (
+              <ProfilPage setOpenEditProfilPage={handleToggleEditProfil} />
+            )}
             {openPrivacy && <PrivacySecurity />}
             {openDataExport && <ExportData />}
             {openTheme && <Theme />}

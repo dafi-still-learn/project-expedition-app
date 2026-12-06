@@ -54,3 +54,21 @@
   left: 50%;
   top: 50%;
 }
+
+.button-form {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: var(--color-primary);
+  width: 100px;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button-form:hover {
+  background-color: var(--color-primary-bright);
+  color: black;
+  border: 1px solid black;
+}

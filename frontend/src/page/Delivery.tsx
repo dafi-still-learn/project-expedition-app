@@ -40,14 +40,14 @@ const Pengiriman = () => {
               </div>
 
               {/* daftar paket */}
-              <div className="overflow-y-scroll row-span-9 delivery-card">
+              <div className="overflow-y-scroll row-span-9 delivery-card grid gap-3">
                 {displayData.length === 0 ? (
                   <p className="text-center text-gray-500">Tidak ada data</p>
                 ) : (
                   displayData.map((item) => (
                     <ul
                       key={item.id}
-                      className="grid grid-cols-28 cursor-pointer"
+                      className="grid grid-cols-28 cursor-pointer pengiriman-card-detail"
                       onClick={() => setSelectedItem(item)}
                     >
                       <li className="col-span-2">paket: {item.id}</li>

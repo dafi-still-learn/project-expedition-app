@@ -25,7 +25,6 @@ export const DiagramLineReport = (): React.JSX.Element => {
   const id_pengiriman = Array.isArray(dataPaket)
     ? dataPaket.map((p: any) => {
         const raw = p ?? "";
-        console.log("data raw ", raw.id);
 
         return raw.id;
       })
@@ -34,7 +33,6 @@ export const DiagramLineReport = (): React.JSX.Element => {
   const id_pelanggan = Array.isArray(dataPelanggan)
     ? dataPelanggan.map((p: any) => {
         const raw = p ?? "";
-        console.log("data raw ", raw.id);
 
         return raw.id;
       })
@@ -43,7 +41,6 @@ export const DiagramLineReport = (): React.JSX.Element => {
   const id_kurir = Array.isArray(dataKurir)
     ? dataKurir.map((p: any) => {
         const raw = p ?? "";
-        console.log("data raw ", raw.id);
 
         return raw.id;
       })

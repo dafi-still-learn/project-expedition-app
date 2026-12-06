@@ -1,6 +1,7 @@
+import React from "react";
 import "../css/Profil.css";
 
-function ProfilPage() {
+function ProfilPage({ setOpenEditProfilPage }: any): React.JSX.Element {
   return (
     <>
       <section
@@ -35,7 +36,9 @@ function ProfilPage() {
           </div>
         </div>
         <div>
-          <button className="button-form">edit profil</button>
+          <button className="button-form" onClick={setOpenEditProfilPage}>
+            edit profil
+          </button>
         </div>
       </section>
     </>

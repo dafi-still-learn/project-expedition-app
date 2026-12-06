@@ -16,7 +16,8 @@ from app.mitra.router_mitra import router_mitra
 from app.filter.delivery.router_delivery import router_delivery
 from app.filter.pelanggan.pelanggan_router import router_pelanggan
 from app.filter.pembayaran.router_pembayaran import router_pembayaran
-from app.filter.kurir.router_kurir import router_kurir
+from app.kurir.router_kurir import router_kurir
+from app.filter.kurir.router_kurir import router_kurir as router_filter_kurir
 
 from app.settings.export_data import router_export_data
 from app.settings.privacy_security import router_privacy_security
@@ -43,6 +44,7 @@ app.include_router(router_delivery)
 app.include_router(router_pelanggan)
 app.include_router(router_pembayaran)
 app.include_router(router_kurir)
+app.include_router(router_filter_kurir)
 app.include_router(router_export_data)
 app.include_router(router_privacy_security)
 app.include_router(router_mitra)

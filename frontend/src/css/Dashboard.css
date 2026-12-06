@@ -51,3 +51,7 @@
   background-color: var(--color-primary-hover);
   color: black;
 }
+
+.list-item-dashboard {
+  padding: 10px;
+}

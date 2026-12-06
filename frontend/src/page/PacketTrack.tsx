@@ -98,6 +98,7 @@ function Lacak_paket() {
                     <li>id paket: {dataResi?.id ?? "-"}</li>
                     <li>nama paket: {dataResi?.nama_paket ?? "-"}</li>
                     <li>nomor resi: {dataResi?.nomor_resi_paket ?? "-"}</li>
+                    <li>status paket: {dataResi?.status ?? "-"}</li>
                   </ul>
                 )}
               </div>

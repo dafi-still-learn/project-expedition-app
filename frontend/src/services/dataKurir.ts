@@ -11,14 +11,14 @@ export const postDataKurir = async (
 ) => {
   try {
     const response = await baseURL.post(
-      "/packet/input_packet",
+      "/kurir/input_kurir",
       {
         nama_kurir: name,
         jalur_kurir: jalur,
         daerah_kurir: daerah,
         status_kurir: status,
         nomor_hp_kurir: nomorHP,
-        alamat: alamat,
+        alamat_kurir: alamat,
       },
       {
         headers: {

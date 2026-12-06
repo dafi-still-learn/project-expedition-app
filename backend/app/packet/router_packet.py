@@ -148,6 +148,7 @@ def get_all_data_resi_paket(resi_paket: str, db: Session = Depends(get_db)):
                 "lat": float(data_all["data_lokasi_tujuan"].lat_wilayah),
                 "lng": float(data_all["data_lokasi_tujuan"].long_wilayah)
             },
+            "status": data_all["data_resi_paket"].status,
             "success": True
         }
         

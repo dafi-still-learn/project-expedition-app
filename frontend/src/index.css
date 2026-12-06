@@ -270,6 +270,17 @@ body {
   left: 50%;
   top: 50%;
 }
+
+.kurir-card-detail {
+  padding: 20px;
+  background-color: var(--color-primary);
+  border: 2px solid black;
+}
+
+.kurir-card-detail li {
+  color: white;
+}
+
 /* 
 #filterDelivery {
   transform: translate(-50%, -50%);

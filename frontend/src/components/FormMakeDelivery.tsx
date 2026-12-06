@@ -193,6 +193,17 @@ function FormDelivery({
         console.log("ini id paket ", id_paket);
         setIdPaket(id_paket);
         setHandleConfirm(true);
+
+        setName("");
+        setPengirim("");
+        setJenis("");
+        setJumlah(0);
+        setAsal("");
+        setTujuan("");
+        setBerat(0);
+        setJalur("");
+        setNomorHpPengirim("");
+        setNomorHpPenerima("");
       } catch (err) {
         throw err;
       }

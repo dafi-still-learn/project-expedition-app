@@ -1,7 +1,8 @@
 import React, { useState, useEffect, FormEvent } from "react";
 import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
 import { postDataKurir } from "../services/dataKurir";
-import { ConfirmPay } from "./ConfirmPay";
+import { ConfirmKurir } from "./ConfirmKurir";
+import { ConfirmAlertKurir } from "./AlertFormKurir";
 import { HandlePembayaran } from "../services/MetodePembayaran";
 import { useAuth } from "../auth/AuthContext";
 
@@ -23,7 +24,11 @@ function FormMakeKurir({
   setAlamatKurirD,
 }: FormDeliveryProps): React.JSX.Element {
   const [handleConfirm, setHandleConfirm] = useState<boolean>(false);
-  const [handlePayment, setHandelPayment] = useState<boolean>(false);
+  const [handleConfirmAlert, setHandleConfirmAlert] = useState<boolean>(false);
+
+  const [result, setResult] = useState<boolean>(false);
+
+  const [loading, setLoading] = useState<boolean>(true);
 
   const [name, setName] = useState<string>("");
   const [jalur, setJalurKurir] = useState<string>("");
@@ -33,7 +38,6 @@ function FormMakeKurir({
   const [alamat, setAlamatKurir] = useState<string>("");
 
   const [idDaerahKurir, setIdDaerahKurir] = useState<string>("");
-  const [idAlamatKurir, setIdAlamatKurir] = useState<string>("");
 
   const { token } = useAuth();
 
@@ -71,26 +75,37 @@ function FormMakeKurir({
           alamat,
         );
 
-        console.log("ini isi dari data pengiriman ", result);
-        setHandleConfirm(true);
+        console.log("ini isi dari data pengiriman ", result?.data);
+
+        if (result?.data == true) {
+          setHandleConfirmAlert(true);
+          setHandleConfirm(false);
+        } else {
+          setHandleConfirmAlert(false);
+          setHandleConfirm(true);
+        }
       } catch (err) {
         throw err;
+      } finally {
+        setLoading(false);
       }
+    }
+
+    {
+      loading && (
+        <div>
+          <h1>sedang menambahkan data ke backend...</h1>
+        </div>
+      );
     }
   };
 
-  // UNTUK TOMBOL YANG MENGATUR MEMASTIKAN BAHWA PEMERITAHUAN PENGISIAN DATA TELAH DIBACA OLEH USER
-  const handleConfirmToggle = () => {
-    setHandleConfirm(false);
-  };
-  // UNTUK TOMBOL YANG MEMASITKAN BAHWA USER SETUJU KE TAHAP SELANJUTNYA YAITU PEMBAYARAN DAN METODE NYA
-  const handleConfirmTogglePay = () => {
-    setHandleConfirm(false);
-    setHandelPayment(true);
+  const handleConfirmAlertToggle = () => {
+    setHandleConfirmAlert(false);
   };
 
-  const handleConfirmPayment = () => {
-    setHandelPayment(false);
+  const handleConfirmToggle = () => {
+    setHandleConfirm(false);
   };
 
   return (
@@ -179,16 +194,12 @@ function FormMakeKurir({
           </button>
         </form>
       </div>
-      {handleConfirm && (
-        <ConfirmPay
-          onConfirm={handleConfirmToggle}
-          onConfirmPay={handleConfirmTogglePay}
-        />
+
+      {handleConfirmAlert && (
+        <ConfirmAlertKurir onConfirmAlert={handleConfirmAlertToggle} />
       )}
 
-      {handlePayment && (
-        <HandlePembayaran onConfirmPembayaran={handleConfirmPayment} />
-      )}
+      {handleConfirm && <ConfirmKurir onConfirm={handleConfirmToggle} />}
     </>
   );
 }

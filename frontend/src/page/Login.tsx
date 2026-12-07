@@ -71,6 +71,9 @@ function Login() {
               checkDataProfil?.data.jabatan_sekarang,
             );
 
+            localStorage.setItem("userId", result.data?.user_id);
+            localStorage.setItem("emailUser", result.data?.email_user);
+
             console.log("user sudah memiliki profil");
           }
           if (checkDataProfil?.data.success !== true) {
@@ -117,6 +120,9 @@ function Login() {
               "jabatan_sekarang",
               checkDataProfil?.data.jabatan_sekarang,
             );
+
+            localStorage.setItem("userId", result.data?.user_id);
+            localStorage.setItem("emailUser", result.data?.email_user);
 
             console.log("user sudah memiliki profil");
           }

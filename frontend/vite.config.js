@@ -9,5 +9,13 @@ export default defineConfig({
     watch: {
       usePolling: true,
     },
+    proxy: {
+      "/settings/export_data": {
+        target: "http://localhost:8000",
+        changeOrigin: true,
+        rewrite: (path) =>
+          path.replace(/^\/settings\/export_data/, "/settings/export_data"),
+      },
+    },
   },
 });

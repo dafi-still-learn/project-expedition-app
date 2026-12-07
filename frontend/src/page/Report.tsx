@@ -4,13 +4,23 @@ import { useState } from "react";
 import { DiagramLineReport } from "../services/DiagramLineReport";
 
 type filterReportProps = {
-  jumlah: Array<number | string>;
-  waktu: Array<string>;
+  jumlah: [];
+  waktu: [];
 };
 
 function Laporan() {
-  const [filterData, setFilterData] = useState<filterReportProps | null>(null); // berisi filter data
+  const [filterData, setFilterData] = useState<filterReportProps | null>(null); //berisi filter data
   const [loading, setLoading] = useState<boolean>(false);
+  const [topic, setTopic] = useState<string>("");
+
+  // const formattedLabels =
+  //   filterData.waktu.map((tanggal) => {
+  //     return new Date(tanggal).toLocaleDateString("id-ID", {
+  //       day: "numeric",
+  //       month: "short",
+  //       year: "numeric",
+  //     });
+  //   }) ?? [];
 
   console.log("ini isi dari filter data ", filterData);
   if (loading) {
@@ -31,19 +41,21 @@ function Laporan() {
           <div className="grid gap-6 grid-rows-8 w-full h-full overflow-hidden">
             <div className="row-span-3 report-card">
               <FilterReport
-                filterData={setFilterData}
+                setfilterData={setFilterData}
                 setLoading={setLoading}
+                setTopicDiagram={setTopic}
               />
             </div>
             <div className="row-span-5 grid grid-cols-2 gap-4 overflow-y-auto report-card">
               {filterData &&
-                filterData.jumlah.length > 0 ? (
+              "jumlah" in filterData &&
+              filterData.jumlah.length > 0 ? (
                 <DiagramLine
                   data={filterData.jumlah}
                   labels={filterData.waktu.map((item) =>
                     new Date(item).toLocaleDateString("id-ID"),
                   )}
-                  titleChart={"Laporan Filter"}
+                  titleChart={topic}
                   typeChart={"line"}
                 />
               ) : (

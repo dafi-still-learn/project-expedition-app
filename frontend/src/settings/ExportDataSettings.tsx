@@ -10,15 +10,33 @@ export const ExportData = (): React.JSX.Element => {
   const [waktu, setWaktu] = useState<string>("");
   const { token } = useAuth();
 
-  const exportData = async () => {
+  const exportData = async (e: React.FormEvent) => {
+    e.preventDefault();
     const response = await baseURL.get(
-      `/export_data_setting/export_data?data=${data}&waktu=${waktu}&format=${format}`,
+      `/settings/export_data/export?data=${data}&waktu=${waktu}&format=${format}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
         },
+        responseType: "blob",
+        withCredentials: true,
       },
     );
+    const blob = response.data;
+    const urlObj = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = urlObj;
+
+    if (format == "csv") {
+      a.download = `export_data_${data}.csv`; // atau .xlsx sesuai format
+      a.click();
+    }
+
+    if (format == "excel") {
+      a.download = `export_data_${data}.xlsx`; // atau .xlsx sesuai format
+      a.click();
+    }
+    URL.revokeObjectURL(urlObj);
 
     console.log(response);
   };

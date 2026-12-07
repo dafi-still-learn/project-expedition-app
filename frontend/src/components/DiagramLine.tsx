@@ -1,30 +1,32 @@
-import Chart, { ChartData, ChartOptions } from "chart.js/auto";
+import Chart, { ChartData, ChartOptions, ChartType } from "chart.js/auto";
 import React, { useEffect, useRef, useState } from "react";
-import { useGetDataPaket } from "../hooks/useGetDataPaket";
 
 type DiagramLineProps = {
   labels: any;
   data: any;
-  titleChart: any;
-  typeChart: any;
+  titleChart?: string;
+  typeChart?: ChartType;
 };
+
 export const DiagramLine = ({
   labels,
   data,
-  titleChart,
-  typeChart,
+  titleChart = "Diagram",
+  typeChart = "line",
 }: DiagramLineProps): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // Safety: pastikan data adalah array sebelum .map
   useEffect(() => {
     const canvas = canvasRef.current;
     setLoading(false);
     if (!canvas) return;
 
     if (loading) return;
+
+    // Pastikan typeChart selalu valid (fallback ke "line")
+    const validChartType: ChartType = typeChart || "line";
 
     const dataChart: ChartData<"line"> = {
       labels: labels,
@@ -44,13 +46,13 @@ export const DiagramLine = ({
     };
 
     const chart = new Chart(canvas, {
-      type: typeChart,
+      type: validChartType,
       data: dataChart,
       options: options,
     });
 
     return () => chart.destroy();
-  }, [labels, data, loading]);
+  }, [labels, data, loading, titleChart, typeChart]);
 
   return (
     <div

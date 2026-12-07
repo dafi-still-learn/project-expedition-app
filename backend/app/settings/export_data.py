@@ -43,32 +43,17 @@ def _download_excel(df, filename):
 
 @router_export_data.get("/export")
 def export_data(data: str, waktu: int, format: str, db: Session = Depends(get_db)):
-    try:
-        if data == "packet":
-            query = select(Paket)
-        elif data == "customers":
-            query = select(Pelanggan)
-        elif data == "kurir":
-            query = select(Kurir)
-        elif data == "pembayaran":
-            query = select(Pembayaran)
+        rows = db.execute(select(DataModel).where(DataModel.id == data)).all()
+        df = pd.DataFrame(rows)
+
+        if format.lower() == "csv":
+            path = f"{data}_export_{waktu}h_{pd.Timestamp.now():%Y%m%d%H%M%S}.csv"
+            df.to_csv(path, index=False)
+        elif format.lower() == "xlsx":
+            path = f"{data}_export_{waktu}h_{pd.Timestamp.now():%Y%m%d%H%M%S}.xlsx"
+            df.to_excel(path, index=False)
         else:
-            raise HTTPException(status_code=400, detail="Data tidak valid.")
+            raise HTTPException(400, "Format tidak didukung")
         
-        rows = db.execute(query).scalars().all()
-        
-        # Lakukan proses export sesuai format yang diminta (misalnya CSV, Excel, dll.)
-        # Implementasi export sesuai kebutuhan Anda
-        
-        df = _to_dataframe(rows)
-        
-        if format == "csv":
-            filename = f"{data}_export_{waktu}h_{pd.Timestamp.now():%Y%m%d%H%M%S}"
-            return _download_csv(df, filename)
-        elif format == "excel":
-            filename = f"{data}_export_{waktu}h_{pd.Timestamp.now():%Y%m%d%H%M%S}"
-            return _download_excel(df, filename)
-        else:
-            raise HTTPException(status_code=400, detail="Format tidak valid.")
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        return path
+ 

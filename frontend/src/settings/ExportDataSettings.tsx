@@ -6,7 +6,7 @@ import { useAuth } from "../auth/AuthContext";
 
 export const ExportData = (): React.JSX.Element => {
   const [data, setData] = useState<string>("");
-  const [format, setFormat] = useState<string>("");
+  const [format, setFormat] = useState<string>("csv");
   const [waktu, setWaktu] = useState<string>("");
   const { token } = useAuth();
 

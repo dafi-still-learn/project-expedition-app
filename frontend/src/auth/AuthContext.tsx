@@ -14,7 +14,7 @@ type ValueProps = {
   role: string | null;
   loading: boolean;
   isAuthenticated: boolean;
-  login: (newTokne: string) => void;
+  login: (newToken: string, newRole?: string) => void;
   logout: () => void;
   token: string | null;
 };
@@ -95,10 +95,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, []);
 
-  const login = useCallback((newToken: any) => {
+  const login = useCallback((newToken: string, newRole?: string) => {
     if (!newToken) return;
 
-    setTokenFromLogin(newToken);
+    // Jika role sudah diketahui (dari response login), set langsung
+    if (newRole) {
+      setToken(newToken);
+      setRole(newRole);
+      setLoading(false);
+    } else {
+      // Fallback: trigger refreshRole via effect
+      setTokenFromLogin(newToken);
+    }
   }, []);
 
   useEffect(() => {

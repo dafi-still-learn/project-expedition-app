@@ -24,118 +24,51 @@ function Login() {
   const handleLogin = async () => {
     if (username == "" || password == "") {
       console.log("isi dengan benar");
+      return;
     }
     try {
       const result = await LoginOperator(username, password);
 
-      // UDAH INI SUDAH BENAR UNTUK MENGHASILKAN DAN MENAMPILAKNA TOKEN DARI BACKEND
-
+      console.log("role dari user ", result?.data.role_user);
       console.log("isi dari user id", result?.data.user_id);
+      console.log("isi dari token access", result?.data.access_token);
+      
       if (result?.status === 200) {
-        // BAGIAN YANG MENJALANKAN FITUR KHUSU ADMIN
+        // Gunakan role_user langsung dari response backend
+        const userRole = result?.data.role_user;
+        const userId = result?.data.user_id;
+        const accessToken = result?.data.access_token;
 
-        const checkDataProfil = await checkProfil(result?.data.user_id);
-        if (role === "ADMIN") {
-          localStorage.setItem("username", username);
-          login(result.data.access_token);
-          navigate("/dashboard");
-          if (checkDataProfil?.data.success === true) {
-            navigate("/dashboard");
+        // Set common localStorage values
+        localStorage.setItem("username", username);
+        localStorage.setItem("userId", userId);
+        localStorage.setItem("emailUser", result.data?.email_user);
 
-            localStorage.setItem(
-              "email_user",
-              checkDataProfil?.data.email_user,
-            );
-            localStorage.setItem("nama_user", checkDataProfil?.data.nama_user);
-            localStorage.setItem(
-              "nama_panggilan",
-              checkDataProfil?.data.nama_panggilan,
-            );
-            localStorage.setItem(
-              "tanggal_lahir_user",
-              checkDataProfil?.data.tanggal_lahir_user,
-            );
-            localStorage.setItem(
-              "nomor_hp_user",
-              checkDataProfil?.data.nomor_hp_user,
-            );
-            localStorage.setItem(
-              "alamat_sekarang",
-              checkDataProfil?.data.alamat_sekarang,
-            );
-            localStorage.setItem(
-              "penempatan",
-              checkDataProfil?.data.penempatan,
-            );
-            localStorage.setItem(
-              "jabatan_sekarang",
-              checkDataProfil?.data.jabatan_sekarang,
-            );
-
-            localStorage.setItem("userId", result.data?.user_id);
-            localStorage.setItem("emailUser", result.data?.email_user);
-
-            console.log("user sudah memiliki profil");
-          }
-          if (checkDataProfil?.data.success !== true) {
-            localStorage.setItem("username", username);
-            localStorage.setItem("profilComplete", "true");
-            localStorage.setItem("userId", result.data?.user_id);
-            localStorage.setItem("emailUser", result.data?.email_user);
-
-            navigate("/dashboard");
-          }
+        // Check profil
+        const checkDataProfil = await checkProfil(userId);
+        
+        // Save profil data if exists
+        if (checkDataProfil?.data.success === true) {
+          localStorage.setItem("email_user", checkDataProfil?.data.email_user);
+          localStorage.setItem("nama_user", checkDataProfil?.data.nama_user);
+          localStorage.setItem("nama_panggilan", checkDataProfil?.data.nama_panggilan);
+          localStorage.setItem("tanggal_lahir_user", checkDataProfil?.data.tanggal_lahir_user);
+          localStorage.setItem("nomor_hp_user", checkDataProfil?.data.nomor_hp_user);
+          localStorage.setItem("alamat_sekarang", checkDataProfil?.data.alamat_sekarang);
+          localStorage.setItem("penempatan", checkDataProfil?.data.penempatan);
+          localStorage.setItem("jabatan_sekarang", checkDataProfil?.data.jabatan_sekarang);
+          console.log("user sudah memiliki profil");
         } else {
-          // DATA TOKEN DARI USER DIKIRIM KE AUTH CONTEXT UNTUK DI PROSES PADA TAHAP SELAJUTNYA DI AUTHENTICATION DAN AUDHOTIZATION
-          localStorage.setItem("username", username);
-          login(result.data.access_token);
-          if (checkDataProfil?.data.success === true) {
-            navigate("/dashboard");
-
-            localStorage.setItem(
-              "email_user",
-              checkDataProfil?.data.email_user,
-            );
-            localStorage.setItem("nama_user", checkDataProfil?.data.nama_user);
-            localStorage.setItem(
-              "nama_panggilan",
-              checkDataProfil?.data.nama_panggilan,
-            );
-            localStorage.setItem(
-              "tanggal_lahir_user",
-              checkDataProfil?.data.tanggal_lahir_user,
-            );
-            localStorage.setItem(
-              "nomor_hp_user",
-              checkDataProfil?.data.nomor_hp_user,
-            );
-            localStorage.setItem(
-              "alamat_sekarang",
-              checkDataProfil?.data.alamat_sekarang,
-            );
-            localStorage.setItem(
-              "penempatan",
-              checkDataProfil?.data.penempatan,
-            );
-            localStorage.setItem(
-              "jabatan_sekarang",
-              checkDataProfil?.data.jabatan_sekarang,
-            );
-
-            localStorage.setItem("userId", result.data?.user_id);
-            localStorage.setItem("emailUser", result.data?.email_user);
-
-            console.log("user sudah memiliki profil");
-          }
-          if (checkDataProfil?.data.success !== true) {
-            localStorage.setItem("username", username);
-            localStorage.setItem("profilComplete", "true");
-            localStorage.setItem("userId", result.data?.user_id);
-            localStorage.setItem("emailUser", result.data?.email_user);
-
-            navigate("/dashboard");
-          }
+          // Profil belum lengkap
+          localStorage.setItem("profilComplete", "true");
         }
+
+        // Update context dengan token DAN role langsung (sinkron)
+        // agar ProtectedRoute/RoleRoute tidak redirect balik ke /login
+        login(accessToken, userRole);
+        
+        // Navigate ke dashboard - context akan ter-update di background
+        navigate("/dashboard", { replace: true });
       }
     } catch (err) {
       console.log("terjadi error", err);

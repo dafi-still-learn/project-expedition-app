@@ -72,6 +72,7 @@ async def login(data: requestLogin, response: Response, db: Session = Depends(ge
                     "access_token": data_token['access_token'],
                     "success": True,
                     "user_id": data_check_role['user_id'],
+                    "role_user": data_check_role["role_user"],
                     "email_user": data_authentication["email_user"]
                     }
         else:

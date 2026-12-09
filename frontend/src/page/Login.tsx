@@ -30,6 +30,7 @@ function Login() {
 
       // UDAH INI SUDAH BENAR UNTUK MENGHASILKAN DAN MENAMPILAKNA TOKEN DARI BACKEND
 
+      console.log("isi dari user id", result?.data.user_id);
       if (result?.status === 200) {
         // BAGIAN YANG MENJALANKAN FITUR KHUSU ADMIN
 

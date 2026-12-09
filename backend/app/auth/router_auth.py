@@ -30,14 +30,14 @@ router_auth = APIRouter(prefix="/auth")
 async def login(data: requestLogin, response: Response, db: Session = Depends(get_db)):
     try:
         
-        password_database_akun = check_hash_password(data.username)
+        password_database_akun = check_hash_password(db, data.username)
     
         data_verifikasi_hashing = verify_password(password_database_akun, data.password)
 
         print("hasil validasi data", password_database_akun)
 
         if data_verifikasi_hashing == True:
-            data_authentication = check_credential_user(data.username)
+            data_authentication = check_credential_user(db, data.username)
     
             print("hasil authentication",data_authentication)
         
@@ -65,7 +65,7 @@ async def login(data: requestLogin, response: Response, db: Session = Depends(ge
                     path="/"
                     )
             
-                data_check_role = check_role_user_token(data_token['access_token'], public_key)
+                data_check_role = check_role_user_token(db, data_token['access_token'], public_key)
                 print("ini adalah id dari user", data_check_role['user_id'])
                 print("ini adalah email dari user", data_authentication['email_user'])
                 return {
@@ -158,9 +158,9 @@ async def refresh_token(requests: Request):
 
 # MENGEMBALIKKAN ROLE DARI TOKEN
 @router_auth.post("/verify_role")
-async def verify_role(data: requestVerifyRole):
+async def verify_role(data: requestVerifyRole, db: Session= Depends(get_db)):
     try:
-        role_token = check_role_user_token(data.token, public_key)
+        role_token = check_role_user_token(db, data.token, public_key)
     
         return role_token
     except Exception as e:

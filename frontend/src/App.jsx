@@ -3,6 +3,8 @@ import "./css/Dashboard.css";
 import { Routes, Route } from "react-router-dom";
 import Login from "./page/Login";
 import LupaPassword from "./page/ResetPassword";
+import ResetPasswordToken from "./page/ResetPasswordToken";
+import { verifyEmail as VerifyEmail } from "./page/verifyEmail";
 import Register from "./page/Register";
 import { Navigate } from "react-router-dom";
 import ExpeditionPage from "./api/ApiExpedition";
@@ -30,6 +32,8 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/lupa_password" element={<LupaPassword />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
+        <Route path="/reset-password" element={<ResetPasswordToken />} />
         <Route path="/" element={<ExpeditionPage />}>
           {/* PAGE YANG BISA DIAKSES OLEH ADMIN */}
           <Route element={<ProtectedRoute />}>

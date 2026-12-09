@@ -1,20 +1,32 @@
 import Chart from "chart.js/auto";
-import { useRef, useEffect } from "react";
+import React, { useRef, useEffect } from "react";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
 
-function DiagramFinansial({ item_data }) {
+type DataFinansialProps = {
+  item_pemasukkan: number[];
+  item_pengeluaran: number[];
+};
+
+function DiagramFinansial({
+  item_pemasukkan,
+  item_pengeluaran,
+}: DataFinansialProps): React.JSX.Element {
   const { dataPaket } = useGetDataPaket();
 
   const canvasRef = useRef(null);
 
+  const sisaSaldo = item_pemasukkan - item_pengeluaran;
+
   useEffect(() => {
     const canvas = canvasRef.current;
     const data = {
-      labels: ["sisa saldo", "pemasukkan", "pengeluaran"],
+      labels: ["pemasukkan", "pengeluaran", "sisa saldo"],
       datasets: [
         {
           label: "Diagram Expedition",
-          data: item_data,
+          data: item_pemasukkan,
+          item_pengeluaran,
+          sisaSaldo,
           backgroundColor: [
             "rgb(255, 99, 132)",
             "rgb(54, 162, 235)",
@@ -39,7 +51,7 @@ function DiagramFinansial({ item_data }) {
     });
 
     return () => chart.destroy();
-  }, [item_data]);
+  }, [item_pemasukkan, item_pengeluaran]);
   return <canvas ref={canvasRef}></canvas>;
 }
 

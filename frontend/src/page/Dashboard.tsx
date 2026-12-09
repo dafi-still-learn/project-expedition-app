@@ -7,7 +7,7 @@ import Profil from "../components/Profil";
 import { DiagramLine } from "../components/DiagramLine";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
 import { useGetDataPelanggan } from "../hooks/useGetDataPelanggan";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ProfilPage } from "../page/ProfilPage";
 
 import { NotificationPage } from "../page/NotficationPage";
@@ -24,8 +24,33 @@ function Dashboard() {
   const { dataPaket, loadingPaket } = useGetDataPaket();
   const { dataPelanggan, loadingPelanggan } = useGetDataPelanggan();
 
-  const item_data = [123, 25, 13];
-  const item_data_packet = [99, 32, 61];
+  const [totalIncome, setTotalIncome] = useState(0);
+  const [totalExpense, setTotalExpense] = useState(0);
+  const [sisaSaldo, setSisaSaldo] = useState(0);
+
+  useEffect(() => {
+    const computeTotals = () => {
+      const income = dataPelanggan.reduce((sum, pelanggan) => {
+        const raw = String(pelanggan.harga_paket ?? "0");
+        const cleaned = raw.replace(/[^\d,]/g, "").replace(",", ".");
+        const value = parseFloat(cleaned) || 0;
+        return sum + value;
+      }, 0);
+
+      const expense = dataPaket.reduce((sum, paket) => {
+        const raw = String(paket.harga_pengiriman ?? "0");
+        const cleaned = raw.replace(/[^\d,]/g, "").replace(",", ".");
+        const value = parseFloat(cleaned) || 0;
+        return sum + value;
+      }, 0);
+
+      setTotalIncome(income);
+      setTotalExpense(expense);
+      setSisaSaldo(income - expense);
+    };
+
+    computeTotals();
+  }, [dataPelanggan, dataPaket]);
 
   console.log(Array.isArray(dataPelanggan));
 
@@ -68,11 +93,34 @@ function Dashboard() {
           >
             {/* BERISI CARD UNTUK SETIAP FITUR YANG PENTING */}
             <div className="row-span-1 grid grid-cols-3 gap-2  overflow-hidden">
-              <div className="shadow-lg flex w-full h-full">
-                <DiagramFinansialBar item_data={id_paket} />
-              </div>
               <div className="shadow-lg" id="pendapatan-card">
-                <DiagramFinansial item_data={harga_pengiriman} />
+                <div>
+                  <ul>
+                    <li>
+                      <h1>total: Rp {sisaSaldo.toLocaleString("id-ID")}</h1>
+                    </li>
+                    <li>
+                      <h1>
+                        pemasukkan: Rp {totalIncome.toLocaleString("id-ID")}
+                      </h1>
+                    </li>
+                    <li>
+                      <h1>
+                        pengeluaran: Rp {totalExpense.toLocaleString("id-ID")}
+                      </h1>
+                    </li>
+                  </ul>
+                </div>
+                {/* <DiagramFinansial
+                  item_pemasukkan={harga_pengiriman}
+                  item_pengeluaran={harga_pengiriman}
+                /> */}
+              </div>
+              <div className="shadow-lg flex w-full h-full">
+                <DiagramFinansialBar
+                  item_data={id_paket}
+                  item_selesai={id_paket}
+                />
               </div>
               <div className="shadow-lg h-full w-full">
                 <h1>hasil pengiriman</h1>

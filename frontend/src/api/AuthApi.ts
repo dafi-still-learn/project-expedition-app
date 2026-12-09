@@ -82,3 +82,18 @@ export const getAccessTokenRefresh = async () => {
     );
   }
 };
+
+export const verifyEmailApi = async (token: string) => {
+  return await baseURL.post("/auth/verify-email", { token });
+};
+
+export const forgotPasswordApi = async (email: string) => {
+  return await baseURL.post("/auth/forgot-password", { email });
+};
+
+export const resetPasswordApi = async (token: string, newPassword: string) => {
+  return await baseURL.post("/auth/reset-password", {
+    token: token,
+    new_password: newPassword,
+  });
+};

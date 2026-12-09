@@ -1,11 +1,14 @@
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+import os
 
 from app.database.base import *
 from app.database.connection import Base, engine
 
 from app.auth.router_auth import router_auth
+from app.users.verification_email.router import router_verification_email
+from app.users.password_reset.router import router_password_reset
 from app.packet.router_packet import router_packet
 from app.users.router_profil import router_profil
 from app.customers.router_customers import router_customers
@@ -35,6 +38,8 @@ async def lifespan(app:lifespan):
 app = FastAPI(lifespan=lifespan)
 
 app.include_router(router_auth)
+app.include_router(router_verification_email)
+app.include_router(router_password_reset)
 app.include_router(router_packet)
 app.include_router(router_profil)
 app.include_router(router_customers)
@@ -49,9 +54,20 @@ app.include_router(router_export_data)
 app.include_router(router_privacy_security)
 app.include_router(router_mitra)
 
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+vercel_domain = os.getenv("VERCEL_DOMAIN", "")
+
+allow_origins = [
+    "http://localhost:5173",
+    frontend_url,
+]
+
+if vercel_domain:
+    allow_origins.append(f"https://{vercel_domain}")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]

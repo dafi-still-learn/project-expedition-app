@@ -3,8 +3,8 @@ import React, { useEffect, useRef } from "react";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
 
 type DataFinansialProps = {
-  item_data: number[];
-  item_selesai: number[];
+  item_data: number;
+  item_selesai: number;
 };
 
 function DiagramFinansialBar({
@@ -21,13 +21,11 @@ function DiagramFinansialBar({
   useEffect(() => {
     const canvas = canvasRef.current;
     const data = {
-      labels: ["baru masuk", "sudah selesai"],
+      labels: ["baru masuk", "sudah selesai", "jumlah semua paket"],
       datasets: [
         {
           label: "jumlah paket",
-          data: item_data,
-          item_selesai,
-          PaketSemua,
+          data: [item_data, item_selesai, PaketSemua],
           backgroundColor: [
             "rgba(3, 1, 2, 0.2)",
             "rgba(255, 159, 64, 0.2)",
@@ -47,7 +45,7 @@ function DiagramFinansialBar({
       data: data,
       options: {
         responsive: true,
-        maintainAspectRatio: false,
+        // maintainAspectRatio: false,
         scales: {
           y: {
             beginAtZero: true,

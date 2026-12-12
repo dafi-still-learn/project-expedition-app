@@ -11,6 +11,8 @@ import { useState, useEffect } from "react";
 import { ProfilPage } from "../page/ProfilPage";
 
 import { NotificationPage } from "../page/NotficationPage";
+import Pelanggan from "../hooks/useGetDataPelanggan";
+import baseURL from "../api/Axios";
 
 function Dashboard() {
   const [openProfil, setOpenProfil] = useState(
@@ -28,6 +30,8 @@ function Dashboard() {
   const [totalExpense, setTotalExpense] = useState(0);
   const [sisaSaldo, setSisaSaldo] = useState(0);
 
+  const [totalPaket, setTotalPaket] = useState(0);
+
   useEffect(() => {
     const computeTotals = () => {
       const income = dataPelanggan.reduce((sum, pelanggan) => {
@@ -44,9 +48,18 @@ function Dashboard() {
         return sum + value;
       }, 0);
 
+      const jumlahPelanggan = dataPaket.reduce((sum, paket) => {
+        const raw = String(paket.id ?? "0");
+        const cleaned = raw.replace(/[^\d,]/g, "").replace(",", ".");
+        const value = parseFloat(cleaned) || 0;
+        return sum + value;
+      }, 0);
+
       setTotalIncome(income);
       setTotalExpense(expense);
       setSisaSaldo(income - expense);
+
+      setTotalPaket(jumlahPelanggan);
     };
 
     computeTotals();
@@ -118,8 +131,8 @@ function Dashboard() {
               </div>
               <div className="shadow-lg flex w-full h-full">
                 <DiagramFinansialBar
-                  item_data={id_paket}
-                  item_selesai={id_paket}
+                  item_data={totalPaket}
+                  item_selesai={totalPaket}
                 />
               </div>
               <div className="shadow-lg h-full w-full">

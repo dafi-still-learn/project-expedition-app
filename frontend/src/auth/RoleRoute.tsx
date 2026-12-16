@@ -7,6 +7,7 @@ export default function RoleRoute({ allowedRoles }: any) {
 
   console.count("RolRouter di-render");
 
+  console.log("ini role user dari role router", role);
   const hasAccess = role && allowedRoles.includes(role);
 
   console.log("INI HASIL DARI HAS ACCESS DI ROLE ROUTER", hasAccess);

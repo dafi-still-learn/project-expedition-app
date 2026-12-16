@@ -1,11 +1,29 @@
 import Chart from "chart.js/auto";
-import { useRef, useEffect } from "react";
+import React, { useRef, useEffect } from "react";
+
+type DataPengirimanProps = {
+  id_pengiriman: number[];
+};
+
+type DataPelangganProps = {
+  id_pelanggan: (number | string)[];
+};
+
+type DataKurirProps = {
+  id_kurir: number[];
+};
+
+type DiagramMultilineFinansialProps = {
+  dataPengiriman: DataPengirimanProps;
+  dataPelanggan: DataPelangganProps;
+  dataKurir: DataKurirProps;
+};
 
 function DiagramMultiLineFinansial({
   dataPengiriman,
   dataPelanggan,
   dataKurir,
-}) {
+}: DiagramMultilineFinansialProps): React.JSX.Element {
   const canvasRef = useRef(null);
 
   useEffect(() => {

@@ -68,6 +68,7 @@ async def login(data: requestLogin, response: Response, db: Session = Depends(ge
                 data_check_role = check_role_user_token(db, data_token['access_token'], public_key)
                 print("ini adalah id dari user", data_check_role['user_id'])
                 print("ini adalah email dari user", data_authentication['email_user'])
+                print("ini adalah role dari user", data_check_role['role_user'])
                 return {
                     "access_token": data_token['access_token'],
                     "success": True,
@@ -131,7 +132,7 @@ async def register(data: requestRegister, db: Session = Depends(get_db)):
         raise HTTPException(status_code=500, detail=str(e))
 # INI DIJALANKAN KALAU TOKEN AKSES SUDAH KADARLUARSA
 @router_auth.post("/refresh_token")
-async def refresh_token(requests: Request):
+async def refresh_token(requests: Request, db: Session=Depends(get_db)):
 
     # BERISI DATA DARI REFRESH TOKEN
     try:
@@ -144,7 +145,7 @@ async def refresh_token(requests: Request):
     # KEMUDIAN PENGECEKKAN DATA DATABASE USER BERDASARKAN REFRESH TOKEN MELALUI DECODE
     
     # DAN MENGEMBALIKKAN ID DARI USER
-        data_token_id_user = check_refresh_token(data_cookie_refresh, public_key)
+        data_token_id_user = check_refresh_token(db, data_cookie_refresh, public_key)
 
         print("data role token", data_token_id_user)
         if data_token_id_user:

@@ -51,13 +51,13 @@ function ClickHandler({ mode, setOrigin, setDestination }) {
 
 export default memo(function PackageMapTracker({ lokasiAsal, lokasiTujuan }) {
   const [mode, setMode] = useState("origin");
-  const [origin, setOrigin] = useState(null);
-  const [destination, setDestination] = useState(null);
-  const [saving, setSaving] = useState(false);
+  const [origin, setOrigin] = useState<any[] | null>(null);
+  const [destination, setDestination] = useState<any[] | null>(null);
+  const [saving, setSaving] = useState<boolean>(false);
   const mapRef = useRef(null);
   const routeControlRef = useRef(null);
 
-  const setMapRef = useRef((el) => {
+  const setMapRef = useRef((el: any) => {
     mapRef.current = el;
   }).current;
 

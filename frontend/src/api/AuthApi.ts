@@ -69,11 +69,6 @@ export const getAccessTokenRefresh = async () => {
       withCredentials: true,
     });
 
-    console.log(
-      "ini isi dari response get access token refresh",
-      response.data.access_token,
-    );
-
     return response.data.access_token;
   } catch (err) {
     console.log(

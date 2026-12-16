@@ -1,3 +1,15 @@
+import React from "react";
+
+type DetailDeliveryProps = {
+  id: number;
+  nama: string;
+  nama_paket: string;
+  asal_paket: string;
+  tujuan_paket: string;
+  jumlah_paket: number;
+  harga_paket: string;
+};
+
 function DetailDelivery({
   id,
   nama,
@@ -6,7 +18,7 @@ function DetailDelivery({
   tujuan_paket,
   jumlah_paket,
   harga_paket,
-}) {
+}: DetailDeliveryProps): React.JSX.Element {
   return (
     <>
       <div className="col-span-1 delivery-card">

@@ -14,39 +14,31 @@ def check_refresh_token(db: Session, refreh_token, public_key):
 
     if data_token:
         try:
-            print(data_token)
-
+            print("ini data token", data_token)
             sub_data = data_token['sub']
-            angka_saja = re.findall(r'\d+', str(sub_data))
-            
-            if not angka_saja:
-                print("gagal mengekstrak id sub token")
-                return None
+            user_id = int(sub_data)
+            print("isi id user ", user_id)
 
-            user_angka_murni = int(angka_saja[0])
-            
-            rows = db.execute(select(Akun).where(Akun.id == user_angka_murni)).first()
+            rows = db.execute(select(Akun).where(Akun.id == user_id)).mappings().first()
 
-            # ID DARI USER SUDAH DITEMUKAN, TAPI MASIH BELUM BISA DI AKSES
-            # INI AMAN DAN BERJALAN DENGAN BAIK
             print("INI DATA ID DARI REFRESH TOKEN", rows)
-            if rows:
-                return rows
-            else:
+            if rows is None:
                 print("data tidak ditemukan")
+            else:
+                return user_id
 
         except Exception as e:
             print(e)
 
 
 def make_access_token_from_from_refresh(private_key, id_user):
-    if isinstance(id_user, list) and len(id_user) > 0:
-        user_id_murni = id_user[0][0]
-    else:
-        user_id_murni = id_user
+    # if isinstance(id_user, list) and len(id_user) > 0:
+    #     user_id_murni = id_user[0][0]
+    # else:
+    #     user_id_murni = id_user
         
     payload = {
-        'sub': str(user_id_murni),
+        'sub': str(id_user),
         'iat': time(),
         'type': 'access',
         'exp': time() + 900

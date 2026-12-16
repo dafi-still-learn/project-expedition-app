@@ -14,7 +14,7 @@ type ValueProps = {
   role: string | null;
   loading: boolean;
   isAuthenticated: boolean;
-  login: (newToken: string, newRole?: string) => void;
+  login: (newToken: string, newRole: string) => void;
   logout: () => void;
   token: string | null;
 };
@@ -70,7 +70,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       console.log("INI RESPONSE DARI DATA VALIDASI ROLE", RoleResponse);
 
-      const data_bersih_role = RoleResponse?.data.role_user[0][0];
+      const data_bersih_role = RoleResponse?.data.role_user;
 
       if (!data_bersih_role) {
         setToken(null);

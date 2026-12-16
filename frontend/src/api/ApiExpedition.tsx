@@ -4,8 +4,6 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import Setting from "../page/Setting";
 import Sidebar from "../components/sidebar";
-import { FitlerDelivery } from "../services/filterDelivery";
-import Pengiriman from "../page/Delivery";
 
 function ExpeditionPage() {
   const location = useLocation();

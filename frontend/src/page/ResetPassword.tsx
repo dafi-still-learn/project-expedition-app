@@ -22,7 +22,7 @@ function LupaPassword() {
         type: "success",
         text: "Jika email terdaftar, link reset password telah dikirim ke email Anda.",
       });
-    } catch (err: any) {
+    } catch {
       setMessage({
         type: "error",
         text: "Gagal mengirim email. Silakan coba lagi nanti.",

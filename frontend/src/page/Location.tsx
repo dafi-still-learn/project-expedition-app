@@ -1,4 +1,3 @@
-import LeafletMap from "../services/PengirimanOpenStreetMap";
 import PackageMapLocation from "../services/MapsForLocation";
 
 // LOCATION DIGUNAKAN UNTUK MENAMPILKAN LOKASI DARI MITRA PADA EXPEDITION ATAU BISA DIGUNAKN UNTUK UNIT JUGAX

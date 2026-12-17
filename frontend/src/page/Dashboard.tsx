@@ -1,6 +1,5 @@
 import { Navbar } from "../components/navbar";
 
-import DiagramFinansial from "../components/DiagramPieFinansial";
 import DiagramFinansialBar from "../components/DiagramBarPacket";
 
 import Profil from "../components/Profil";
@@ -11,8 +10,6 @@ import { useState, useEffect } from "react";
 import { ProfilPage } from "../page/ProfilPage";
 
 import { NotificationPage } from "../page/NotficationPage";
-import Pelanggan from "../hooks/useGetDataPelanggan";
-import baseURL from "../api/Axios";
 
 function Dashboard() {
   const [openProfil, setOpenProfil] = useState(
@@ -76,10 +73,6 @@ function Dashboard() {
         const cleaned = raw.replace(/[^\d,]/g, "").replace(",", ".");
         return parseFloat(cleaned) || 0;
       })
-    : [];
-
-  const id_paket = Array.isArray(dataPaket.map((item) => item.id))
-    ? dataPaket.map((p) => p.id ?? 0)
     : [];
 
   return (

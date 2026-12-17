@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import baseURL from "../api/Axios";
 
@@ -7,7 +7,6 @@ export const FilterPelanggan = ({ filterData }: any): React.JSX.Element => {
   const [namaPaket, setNamaPaket] = useState<string>("");
   const [asalKota, setAsalKota] = useState<string>("");
   const [tujuanKota, setTujuanKota] = useState<string>("");
-  const [waktu, setWaktu] = useState<string>("");
   const { token } = useAuth();
 
   console.log("ini filter pengiriman");
@@ -20,7 +19,6 @@ export const FilterPelanggan = ({ filterData }: any): React.JSX.Element => {
     if (namaPaket) params.append("nama_paket", namaPaket);
     if (asalKota) params.append("asal_kota", asalKota);
     if (tujuanKota) params.append("tujuan_kota", tujuanKota);
-    if (waktu) params.append("waktu", waktu);
 
     try {
       const queryString = params.toString();

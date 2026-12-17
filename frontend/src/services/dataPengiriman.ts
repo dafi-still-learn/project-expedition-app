@@ -1,5 +1,4 @@
 import baseURL from "../api/Axios";
-import { useAuth } from "../auth/AuthContext";
 
 export const postDataPaket = async (
   token: string,

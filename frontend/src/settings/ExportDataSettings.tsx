@@ -1,6 +1,6 @@
 // BERISI REQUEST KE BACKEND UNTUK MENGEMBAILIKAN DATA YANG DIBUTUHKAN, MISALNYA PAKET, PELANGGAN, PEMBYARAN UNTUK DIGUNAKAN SECARA FISIK LAPORAN
 
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
 

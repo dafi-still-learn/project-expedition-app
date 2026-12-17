@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import baseURL from "../api/Axios";
 
 export const FilterPembayaran = ({ filterData }: any): React.JSX.Element => {
   const [pihakPembayaran, setPihakPembayaran] = useState<string>("");
-  const [tanggalPembayaran, setTanggalPembayaran] = useState<string>("");
+  const [tanggalPembayaran] = useState<string>("");
   const [nominalPembayaran, setNominalPembayaran] = useState<string>("");
   const [metodePembayaran, setMetodePembayaran] = useState<string>("");
   const [waktu, setWaktu] = useState<string>("");

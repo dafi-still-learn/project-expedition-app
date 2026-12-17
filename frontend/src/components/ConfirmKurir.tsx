@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import React from "react";
 
 export const ConfirmKurir = ({ onConfirm }: any): React.JSX.Element => {
   return (

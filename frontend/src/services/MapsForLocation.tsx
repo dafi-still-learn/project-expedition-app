@@ -1,5 +1,5 @@
 // SEBUAH KOMPONEN YANG DIGUNAKAN UNTUK MENANDAKAN MARK DI PETA DARI ASAL DAN TUJUAN
-import React, { memo, useMemo, useEffect, useRef, useState } from "react";
+import React, { memo, useRef } from "react";
 
 import { useGetDataLocation } from "../hooks/useGetDataLocation";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";

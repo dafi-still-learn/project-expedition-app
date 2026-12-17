@@ -7,7 +7,6 @@ import {
   Marker,
   Popup,
   Polyline,
-  useMapEvents,
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -38,19 +37,7 @@ const redIcon = new L.Icon({
   iconAnchor: [12, 41],
 });
 
-function ClickHandler({ mode, setOrigin, setDestination }) {
-  useMapEvents({
-    click(e) {
-      const { lat, lng } = e.latlng;
-      if (mode === "origin") setOrigin([lat, lng]);
-      else setDestination([lat, lng]);
-    },
-  });
-  return null;
-}
-
 export default memo(function PackageMapTracker({ lokasiAsal, lokasiTujuan }) {
-  const [mode, setMode] = useState("origin");
   const [origin, setOrigin] = useState<any[] | null>(null);
   const [destination, setDestination] = useState<any[] | null>(null);
   const [saving, setSaving] = useState<boolean>(false);

@@ -36,7 +36,7 @@ export const useGetDataLocation = () => {
         });
 
         setDataLocation(response.data ?? []);
-      } catch (err) {
+      } catch (_err) {
         console.log("terjadi error pada saat mengambil data location");
         setDataLocation([]);
       } finally {

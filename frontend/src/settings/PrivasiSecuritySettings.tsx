@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
-import { C } from "@boxicons/react";
 
 // BAGIAN UNTUK BERTUGAS UNTUK AUTHENTICATION, VERIFICATION EMAIL, AKUN, PASSWORD
 export const PrivacySecurity = (): React.JSX.Element => {

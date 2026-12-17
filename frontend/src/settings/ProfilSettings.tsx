@@ -1,10 +1,10 @@
 // BERESI KOMPONEN UNTUK MENGGAMBARKAN FITUR DARI PENGELOLAAN PROFIL, FOTO, NAMA, EMAIL,
 
-import { C } from "@boxicons/react";
-import { JSX } from "react";
 import React from "react";
 
-export const ProfilPage = ({ setOpenEditProfilPage }: any): React.JSX.Element => {
+export const ProfilPage = ({
+  setOpenEditProfilPage,
+}: any): React.JSX.Element => {
   const nama_user = localStorage.getItem("nama_user");
   const nama_panggilan = localStorage.getItem("nama_panggilan");
   const email_user = localStorage.getItem("email_user");
@@ -52,7 +52,9 @@ export const ProfilPage = ({ setOpenEditProfilPage }: any): React.JSX.Element =>
           </div>
         </div>
         <div>
-          <button onClick={() => setOpenEditProfilPage(true)}>edit profil</button>
+          <button onClick={() => setOpenEditProfilPage(true)}>
+            edit profil
+          </button>
         </div>
       </div>
     </>

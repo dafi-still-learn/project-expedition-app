@@ -29,7 +29,7 @@ export const useGetDataPelanggan = () => {
 
         console.log("data pelanggan", response.data);
         setDataPelanggan(Array.isArray(response.data) ? response.data : []);
-      } catch (err) {
+      } catch (_err) {
         console.log("terjadi error pada saat pengambilan data");
         setDataPelanggan([]);
       } finally {

@@ -1,5 +1,4 @@
 import { useGetDataPelanggan } from "../hooks/useGetDataPelanggan";
-import { Filter } from "@boxicons/react";
 import { useState } from "react";
 import { FilterPelanggan } from "../services/filterPelanggan";
 

@@ -1,6 +1,5 @@
 import Chart from "chart.js/auto";
 import React, { useRef, useEffect } from "react";
-import { useGetDataPaket } from "../hooks/useGetDataPaket";
 
 type DataFinansialProps = {
   item_pemasukkan: number[];
@@ -11,8 +10,6 @@ function DiagramFinansial({
   item_pemasukkan,
   item_pengeluaran,
 }: DataFinansialProps): React.JSX.Element {
-  const { dataPaket } = useGetDataPaket();
-
   const canvasRef = useRef(null);
 
   const sisaSaldo = item_pemasukkan - item_pengeluaran;

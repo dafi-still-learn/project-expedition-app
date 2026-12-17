@@ -1,6 +1,5 @@
 import Chart, { ChartData, ChartOptions } from "chart.js/auto";
 import React, { useEffect, useRef, useState } from "react";
-import { useGetDataPaket } from "../hooks/useGetDataPaket";
 
 type DiagramLineProps = {
   labels: any;

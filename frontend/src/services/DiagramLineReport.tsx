@@ -1,5 +1,4 @@
 import React from "react";
-import { DiagramLine } from "../components/DiagramLine";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
 import { useGetDataPelanggan } from "../hooks/useGetDataPelanggan";
 import { useGetDataKurir } from "../hooks/useGetDataKurir";
@@ -15,19 +14,19 @@ export const DiagramLineReport = (): React.JSX.Element => {
   const { dataKurir } = useGetDataKurir();
 
   // Ambil nilai tipe diagram dari localStorage (bisa null/undefined)
-  const diagramDataPaket       = localStorage.getItem("paketDiagram");
-  const diagramDataPelanggan   = localStorage.getItem("pelangganDiagram");
-  const diagramDataPembayaran  = localStorage.getItem("pembayaranDiagram");
-  const diagramDataKurir       = localStorage.getItem("kurirDiagram");
+  const diagramDataPaket = localStorage.getItem("paketDiagram");
+  const diagramDataPelanggan = localStorage.getItem("pelangganDiagram");
+  const diagramDataKurir = localStorage.getItem("kurirDiagram");
 
   // Pastikan tiap tipe chart selalu memiliki nilai default "line"
   // sehingga Chart.js tidak menerima "undefined" sebagai controller
-  const diagramDataPaketFinal       = diagramDataPaket ?? "line";
-  const diagramDataPelangganFinal   = diagramDataPelanggan ?? "line";
-  const diagramDataKurirFinal       = diagramDataKurir ?? "line";
+  const diagramDataPaketFinal = diagramDataPaket ?? "line";
+  const diagramDataPelangganFinal = diagramDataPelanggan ?? "line";
+  const diagramDataKurirFinal = diagramDataKurir ?? "line";
 
   const chartTypePaket = diagramDataPaketFinal === "line" ? "line" : "bar";
-  const chartTypePelanggan = diagramDataPelangganFinal === "line" ? "line" : "bar";
+  const chartTypePelanggan =
+    diagramDataPelangganFinal === "line" ? "line" : "bar";
   const chartTypeKurir = diagramDataKurirFinal === "line" ? "line" : "bar";
 
   // Validasi apakah dataPaket benar-benar array sebelum diproses

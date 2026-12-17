@@ -37,7 +37,7 @@ export const useGetDataKurir = () => {
         });
 
         setDataKurir(response.data ?? []);
-      } catch (err) {
+      } catch (_err) {
         console.log("terjadi error pada saat mengambil data location");
         setDataKurir([]);
       } finally {

@@ -1,7 +1,7 @@
 import "../css/Profil.css";
 import "../index.css";
 import React, { useState } from "react";
-import { postDataProfil, putDataProfil } from "../services/dataProfil";
+import { putDataProfil } from "../services/dataProfil";
 
 function EditProfil({ onComplete, onClose }: any): React.JSX.Element {
   // Prefill dari localStorage jika ada, jadi user tidak perlu ketik ulang

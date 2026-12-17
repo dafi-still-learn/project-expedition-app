@@ -7,7 +7,7 @@ function Buat_mitra(): React.JSX.Element {
   const [nameWilayah, setNameWilayahD] = useState<string>("");
   const [alamatMitra, setAlamatMitraD] = useState<string>("");
   const [jumlahKaryawan, setJumlahKaryawanMitraD] = useState<string>("");
-  const [jumlahKendaraan, setJumlahKendaraanMitraD] = useState<string>("");
+  const [jumlahKendaraan] = useState<string>("");
   const [status, setStatusMitraD] = useState<string>("");
 
   return (

@@ -1,7 +1,7 @@
 import baseURL from "../api/Axios";
 import React, { useState, useEffect } from "react";
 
-type EstimasiWaktuPengiriman = {
+type EstimasiWaktuPengirimanProps = {
   jarak: number;
   jalur: string;
   setTanggalPengiriman: (value: string) => void;
@@ -13,7 +13,7 @@ export const EstimasiWaktuPengiriman = ({
   jalur,
   setTanggalPengiriman,
   setTanggalSampai,
-}: EstimasiWaktuPengiriman): React.JSX.Element => {
+}: EstimasiWaktuPengirimanProps): React.JSX.Element => {
   const [waktu, setWaktu] = useState("");
 
   useEffect(() => {

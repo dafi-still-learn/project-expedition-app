@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
-import { data } from "react-router-dom";
 
 type dataPaketProps = {
   id: number;

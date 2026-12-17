@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
 import React from "react";
-import { FilterKurir } from "./filterKurir";
 
 type FilterReportProps = {
   setfilterData: {
@@ -41,7 +40,7 @@ export const FilterReport = ({
       console.log("isi dari filter data report ", reponse);
       setfilterData(reponse?.data);
       setTopicDiagram(topic);
-    } catch (err) {
+    } catch {
       console.log(
         "terjadi error pada pengambilan data berdasarkan filter di report backend!!",
       );

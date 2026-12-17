@@ -32,7 +32,7 @@ function Login() {
       console.log("role dari user ", result?.data.role_user);
       console.log("isi dari user id", result?.data.user_id);
       console.log("isi dari token access", result?.data.access_token);
-      
+
       if (result?.status === 200) {
         // Gunakan role_user langsung dari response backend
         const userRole = result?.data.role_user;
@@ -46,17 +46,32 @@ function Login() {
 
         // Check profil
         const checkDataProfil = await checkProfil(userId);
-        
+
         // Save profil data if exists
         if (checkDataProfil?.data.success === true) {
           localStorage.setItem("email_user", checkDataProfil?.data.email_user);
           localStorage.setItem("nama_user", checkDataProfil?.data.nama_user);
-          localStorage.setItem("nama_panggilan", checkDataProfil?.data.nama_panggilan);
-          localStorage.setItem("tanggal_lahir_user", checkDataProfil?.data.tanggal_lahir_user);
-          localStorage.setItem("nomor_hp_user", checkDataProfil?.data.nomor_hp_user);
-          localStorage.setItem("alamat_sekarang", checkDataProfil?.data.alamat_sekarang);
+          localStorage.setItem(
+            "nama_panggilan",
+            checkDataProfil?.data.nama_panggilan,
+          );
+          localStorage.setItem(
+            "tanggal_lahir_user",
+            checkDataProfil?.data.tanggal_lahir_user,
+          );
+          localStorage.setItem(
+            "nomor_hp_user",
+            checkDataProfil?.data.nomor_hp_user,
+          );
+          localStorage.setItem(
+            "alamat_sekarang",
+            checkDataProfil?.data.alamat_sekarang,
+          );
           localStorage.setItem("penempatan", checkDataProfil?.data.penempatan);
-          localStorage.setItem("jabatan_sekarang", checkDataProfil?.data.jabatan_sekarang);
+          localStorage.setItem(
+            "jabatan_sekarang",
+            checkDataProfil?.data.jabatan_sekarang,
+          );
           console.log("user sudah memiliki profil");
         } else {
           // Profil belum lengkap
@@ -66,7 +81,7 @@ function Login() {
         // Update context dengan token DAN role langsung (sinkron)
         // agar ProtectedRoute/RoleRoute tidak redirect balik ke /login
         login(accessToken, userRole);
-        
+
         // Navigate ke dashboard - context akan ter-update di background
         navigate("/dashboard", { replace: true });
       }

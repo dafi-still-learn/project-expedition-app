@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "../css/Setting.css";
 import "../index.css";
 
@@ -18,11 +18,6 @@ function Setting({ onClose }: any) {
   const [openSourceDiagram, setOpenSourceDiagram] = useState<boolean>(false);
 
   const [openEditProfilPage, setOpenEditProfilPage] = useState<boolean>(false);
-
-  const save = () => {
-    // Simpan tema ke localStorage (sudah di handle di useEffect)
-    onClose();
-  };
 
   const handleToggleEditProfil = () => {
     setOpenEditProfilPage(true);

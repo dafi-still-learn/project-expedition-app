@@ -14,7 +14,7 @@ type ValueProps = {
   role: string | null;
   loading: boolean;
   isAuthenticated: boolean;
-  login: (newToken: string, newRole: string) => void;
+  login: (newToken: string, newRole?: string) => void;
   logout: () => void;
   token: string | null;
 };
@@ -193,11 +193,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
-export function useAuth() {
+export const useAuth = () => {
   const ctx = useContext(AuthContext);
   if (ctx === null) {
     throw new Error("user auth sebaik berisi atau dekat dengan AuthProvider");
   } else {
     return ctx;
   }
-}
+};

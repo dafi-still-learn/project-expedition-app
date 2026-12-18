@@ -10,10 +10,7 @@ function DiagramFinansialBar({
   item_data,
   item_selesai,
 }: DataFinansialProps): React.JSX.Element {
-  const canvasRef = useRef(null);
-
-  // const paketMasuk = item_data;
-  // const paketSelesai = item_selesai;
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const PaketSemua = item_data + item_selesai;
   useEffect(() => {
@@ -43,7 +40,6 @@ function DiagramFinansialBar({
       data: data,
       options: {
         responsive: true,
-        // maintainAspectRatio: false,
         scales: {
           y: {
             beginAtZero: true,
@@ -53,7 +49,7 @@ function DiagramFinansialBar({
     });
 
     return () => chart.destroy();
-  }, [item_data, item_selesai]);
+  }, [item_data, item_selesai, PaketSemua]);
   return <canvas ref={canvasRef}></canvas>;
 }
 

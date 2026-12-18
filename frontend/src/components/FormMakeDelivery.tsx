@@ -60,13 +60,8 @@ function FormDelivery({
   const [tujuan, setTujuan] = useState<string>("");
   const [berat, setBerat] = useState<number>(0);
   const [jalur, setJalur] = useState<string>("");
-  // const [jarak, setJarak] = useState<number | null>(null);
   const [nomorHpPengirim, setNomorHpPengirim] = useState<string>("");
   const [nomorHpPenerima, setNomorHpPenerima] = useState<string>("");
-  //
-  // const [tanggalPengiriman, setTanggalPengiriman] = useState<string>("");
-  // const [tanggalSampai, setTanggalSampai] = useState<string>("");
-  // const [hargaPengiriman, setHargaPengiriman] = useState<string>("");
 
   const [idAsal, setIdAsal] = useState<string>("");
   const [idTujuan, setIdTujuan] = useState<string>("");
@@ -91,16 +86,8 @@ function FormDelivery({
     setBeratD(berat);
     setJalurD(jalur);
 
-    // if (setJarak !== null && Number.isFinite(setJarak)) {
-    //   setJarakD(setJarak);
-    // }
     setNomorHpPengirimD(nomorHpPengirim);
     setNomorHpPenerimaD(nomorHpPenerima);
-    //
-    // setTanggalPengirimanD();
-    // setTanggalSampaiD();
-    // setHargaPengirimanD();
-
     setIdAsalD(idAsal);
     setIdTujuanD(idTujuan);
 
@@ -140,8 +127,6 @@ function FormDelivery({
     setIdPaketD,
   ]);
 
-  console.log("isi dari id asal", typeof idAsal);
-  console.log("isi dari id jumlah", typeof jumlah);
   const handleDataPengiriman = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -165,48 +150,41 @@ function FormDelivery({
     ) {
       console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
     } else {
-      try {
-        const result = await postDataPaket(
-          token,
-          name,
-          pengirim,
-          jenis,
-          jumlah,
-          asal,
-          tujuan,
-          berat,
-          jalur,
-          jarak,
-          nomorHpPengirim,
-          nomorHpPenerima,
-          tanggalPengirimanD,
-          tanggalSampaiD,
-          hargaPengirimanD,
-        );
+      const result = await postDataPaket(
+        token,
+        name,
+        pengirim,
+        jenis,
+        jumlah,
+        asal,
+        tujuan,
+        berat,
+        jalur,
+        jarak,
+        nomorHpPengirim,
+        nomorHpPenerima,
+        tanggalPengirimanD,
+        tanggalSampaiD,
+        hargaPengirimanD,
+      );
 
-        console.log("ini isi dari data pengiriman ", result);
-        // const body = result?.data;
-        // const paket = body?.result;
+      console.log("ini isi dari data pengiriman ", result);
+      const id_paket = result?.data?.result?.id_paket;
 
-        const id_paket = result?.data?.result?.id_paket;
+      console.log("ini id paket ", id_paket);
+      setIdPaket(id_paket);
+      setHandleConfirm(true);
 
-        console.log("ini id paket ", id_paket);
-        setIdPaket(id_paket);
-        setHandleConfirm(true);
-
-        setName("");
-        setPengirim("");
-        setJenis("");
-        setJumlah(0);
-        setAsal("");
-        setTujuan("");
-        setBerat(0);
-        setJalur("");
-        setNomorHpPengirim("");
-        setNomorHpPenerima("");
-      } catch (err) {
-        throw err;
-      }
+      setName("");
+      setPengirim("");
+      setJenis("");
+      setJumlah(0);
+      setAsal("");
+      setTujuan("");
+      setBerat(0);
+      setJalur("");
+      setNomorHpPengirim("");
+      setNomorHpPenerima("");
     }
   };
 

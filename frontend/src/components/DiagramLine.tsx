@@ -1,5 +1,5 @@
 import Chart, { ChartData, ChartOptions, ChartType } from "chart.js/auto";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 type DiagramLineProps = {
   labels: any;
@@ -16,14 +16,10 @@ export const DiagramLine = ({
 }: DiagramLineProps): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    setLoading(false);
     if (!canvas) return;
-
-    if (loading) return;
 
     // Pastikan typeChart selalu valid (fallback ke "line")
     const validChartType: ChartType = typeChart || "line";
@@ -52,7 +48,7 @@ export const DiagramLine = ({
     });
 
     return () => chart.destroy();
-  }, [labels, data, loading, titleChart, typeChart]);
+  }, [labels, data, titleChart, typeChart]);
 
   return (
     <div

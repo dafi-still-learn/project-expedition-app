@@ -28,6 +28,7 @@ function DiagramMultiLineFinansial({
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return;
 
     const data = {
       labels: ["senin", "selasa", "rabu", "kamis", "jum'at", "sabtu", "minggu"],
@@ -65,7 +66,7 @@ function DiagramMultiLineFinansial({
     });
 
     return () => chart.destroy();
-  });
+  }, [dataPengiriman, dataPelanggan, dataKurir]);
   return <canvas ref={canvasRef}></canvas>;
 }
 

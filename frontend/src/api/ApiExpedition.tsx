@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import Setting from "../page/Setting";
-import Sidebar from "../components/sidebar";
+import Sidebar from "../components/Sidebar";
 
 function ExpeditionPage() {
   const location = useLocation();
@@ -16,10 +16,7 @@ function ExpeditionPage() {
         id="container-expedition"
       >
         <Sidebar openSetting={() => setOpenSetting(true)} />
-        {/* <Pengiriman
-          dataFilter={dataFilter}
-          openFilter={() => setOpenFilter(true)}
-        ></Pengiriman> */}
+
         <Outlet context={{ location, openSetting }} />
 
         {openSetting && <Setting onClose={() => setOpenSetting(false)} />}

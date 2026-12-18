@@ -50,21 +50,17 @@ function FormMakeMitra({
     ) {
       console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
     } else {
-      try {
-        const result = await postDataMitra(
-          token,
-          nameWilayah,
-          alamatMitra,
-          jumlahKaryawan,
-          statusMitra,
-          idWilayahMitra,
-        );
+      const result = await postDataMitra(
+        token,
+        nameWilayah,
+        alamatMitra,
+        jumlahKaryawan,
+        statusMitra,
+        idWilayahMitra,
+      );
 
-        console.log("ini isi dari data pengiriman ", result);
-        setHandleConfirm(true);
-      } catch (err) {
-        throw err;
-      }
+      console.log("ini isi dari data pengiriman ", result);
+      setHandleConfirm(true);
     }
   };
 

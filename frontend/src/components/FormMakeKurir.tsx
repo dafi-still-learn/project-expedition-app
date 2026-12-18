@@ -49,7 +49,7 @@ function FormMakeKurir({
     setStatusKurirD(status);
     setNomorHpKurirD(nomorHP);
     setAlamatKurirD(alamat);
-  }, [name, jalur, daerah, status, alamat]);
+  }, [name, jalur, daerah, status, nomorHP, alamat]);
 
   const handleDataPengiriman = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,30 +64,24 @@ function FormMakeKurir({
     ) {
       console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
     } else {
-      try {
-        const result = await postDataKurir(
-          token,
-          name,
-          jalur,
-          daerah,
-          status,
-          nomorHP,
-          alamat,
-        );
+      const result = await postDataKurir(
+        token,
+        name,
+        jalur,
+        daerah,
+        status,
+        nomorHP,
+        alamat,
+      );
 
-        console.log("ini isi dari data pengiriman ", result?.data);
+      console.log("ini isi dari data pengiriman ", result?.data);
 
-        if (result?.data == true) {
-          setHandleConfirmAlert(true);
-          setHandleConfirm(false);
-        } else {
-          setHandleConfirmAlert(false);
-          setHandleConfirm(true);
-        }
-      } catch (err) {
-        throw err;
-      } finally {
-        setLoading(false);
+      if (result?.data == true) {
+        setHandleConfirmAlert(true);
+        setHandleConfirm(false);
+      } else {
+        setHandleConfirmAlert(false);
+        setHandleConfirm(true);
       }
     }
 
@@ -203,4 +197,5 @@ function FormMakeKurir({
     </>
   );
 }
+
 export default FormMakeKurir;

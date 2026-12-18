@@ -12,8 +12,8 @@ import { validateRole, getAccessTokenRefresh } from "../api/AuthApi";
 
 type ValueProps = {
   role: string | null;
-  loading: boolean;
-  isAuthenticated: boolean;
+  loading: boolean | null;
+  isAuthenticated: boolean | null;
   login: (newToken: string, newRole?: string) => void;
   logout: () => void;
   token: string | null;

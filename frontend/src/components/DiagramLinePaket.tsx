@@ -1,5 +1,5 @@
 import Chart, { ChartData, ChartOptions } from "chart.js/auto";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 type DiagramLineProps = {
   labels: any;
@@ -15,15 +15,11 @@ export const DiagramLinePaket = ({
 }: DiagramLineProps): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
 
   // Safety: pastikan data adalah array sebelum .map
   useEffect(() => {
     const canvas = canvasRef.current;
-    setLoading(false);
     if (!canvas) return;
-
-    if (loading) return;
 
     const dataChart: ChartData<"line"> = {
       labels: labels,
@@ -49,7 +45,7 @@ export const DiagramLinePaket = ({
     });
 
     return () => chart.destroy();
-  }, [labels, data, loading]);
+  }, [labels, data, typeChart, titleChart]);
 
   return (
     <div

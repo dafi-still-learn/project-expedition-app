@@ -93,7 +93,7 @@ function Dashboard() {
             openNotification={setOpenNotification}
           ></Navbar>
           <div
-            className="row-span-14 grid gap-1 grid-rows-2 w-full
+            className="row-span-14 grid gap-2 grid-rows-4 w-full h-full
             overflow-hidden"
             id="dashboard-card"
           >
@@ -117,10 +117,6 @@ function Dashboard() {
                     </li>
                   </ul>
                 </div>
-                {/* <DiagramFinansial
-                  item_pemasukkan={harga_pengiriman}
-                  item_pengeluaran={harga_pengiriman}
-                /> */}
               </div>
               <div className="shadow-lg flex w-full h-full">
                 <DiagramFinansialBar
@@ -140,7 +136,7 @@ function Dashboard() {
                 </div>
               </div>
             </div>
-            <div className="row-span-1 grid grid-cols-3 gap-2 w-full h-full overflow-hidden">
+            <div className="row-span-3 grid grid-cols-3 gap-2 w-full h-full overflow-hidden">
               <div className="shadow-lg grid gap-1 grid-cols-1 col-span-2">
                 {loadingPaket ? (
                   <p>Memuat data paket..</p>

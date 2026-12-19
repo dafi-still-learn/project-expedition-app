@@ -12,9 +12,9 @@ export const Navbar = ({
 
   return (
     <>
-      <div className="w-full h-full row-span-2">
-        <div id="container-navbar">
-          <div className="flex justify-between">
+      <div className="w-full h-full row-span-2 flex place-items-center">
+        <div id="container-navbar" className="w-full h-full">
+          <div className="flex justify-between w-full h-full">
             <button
               className="cursor-pointer flex gap-2 w-full h-full col-span-1"
               id="button-profil"

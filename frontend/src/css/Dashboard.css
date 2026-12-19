@@ -24,6 +24,11 @@
   flex-direction: column;
 }
 
+#pendapatan-card div ul li h1 {
+  font-weight: bold;
+  font-size: 30px;
+}
+
 #ul-pengiriman li {
   background-color: var(--color-primary);
   border-radius: 5px;

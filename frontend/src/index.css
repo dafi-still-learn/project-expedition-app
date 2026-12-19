@@ -110,8 +110,6 @@ body {
 #container-navbar {
   padding: 18px 30px;
   border-radius: 8px;
-  align-items: center;
-  justify-content: center;
   background-color: var(--color-primary-bright);
 }
 

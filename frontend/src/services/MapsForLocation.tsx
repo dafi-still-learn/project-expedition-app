@@ -52,7 +52,7 @@ export default memo(function PackageMapLocation() {
           </Marker>
         </React.Fragment>
       ));
-  }, [dataLocation, loadingLocation, mitraIcons]);
+  }, [dataLocation, loadingLocation]);
   const setMapRef = useRef((el: any) => {
     mapRef.current = el;
   }).current;

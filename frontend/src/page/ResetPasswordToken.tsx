@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { resetPasswordApi } from "../api/AuthApi";
 
@@ -15,11 +15,15 @@ function ResetPasswordToken() {
   } | null>(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!token) {
-      setTokenValid(false);
-    }
-  }, [token]);
+  // useEffect(() => {
+  //   if (!token) {
+  //     return;
+  //   }
+  // }, [token]);
+
+  if (!token) {
+    setTokenValid(false);
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

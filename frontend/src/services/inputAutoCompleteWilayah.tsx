@@ -27,8 +27,6 @@ export const OnInputWilayah = ({
     if (timerRef.current) clearTimeout(timerRef.current);
 
     if (input.length < 2) {
-      setWilayahList([]);
-      setShowDropdown(false);
       return;
     }
     try {

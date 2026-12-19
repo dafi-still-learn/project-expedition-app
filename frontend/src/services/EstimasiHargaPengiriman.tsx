@@ -46,7 +46,7 @@ export const EstimasiHargaPengiriman = ({
     if (berat && jarak && jalur && jenis) {
       handleHargaPengiriman();
     }
-  }, [berat, jarak, jalur, jenis]);
+  }, [berat, jarak, jalur, jenis, setHargaPengiriman]);
 
   return (
     <>

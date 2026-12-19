@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: oklch(54.6% 0.245 262.881);
+  --color-primary: oklch(56.756% 0.15897 263.608);
   --color-secondary-bg: oklch(97.7% 0.017 320.058);
   --color-primary-bright: white;
   --color-for-cards: oklch(93.2% 0.032 255.585);
@@ -12,8 +12,8 @@
 
 /* --- Dark theme --- */
 html[data-theme="dark"] {
-  --color-primary: oklch(65% 0.2 260);
-  --color-secondary-bg: oklch(15% 0.02 300);
+  --color-primary: oklch(56.756% 0.15897 263.608);
+  --color-secondary-bg: oklch(26.532% 0.02098 301.544);
   --color-primary-bright: #1a1a1a;
   --color-for-cards: oklch(25% 0.02 300);
 }
@@ -60,7 +60,6 @@ body {
   background-color: var(--color-for-cards);
   width: 520px;
   height: 480px;
-  border: 2px solid black;
 }
 
 #Form-login h1,
@@ -75,11 +74,11 @@ body {
   background-color: var(--color-secondary-bg);
 }
 
-#Form-login label input:focus,
+/* #Form-login label input:focus,
 #Form-register label input:active,
 #Form-register label input:hover {
   border: 2px solid black;
-}
+} */
 
 #Form-login button,
 #Form-register {
@@ -114,7 +113,6 @@ body {
   align-items: center;
   justify-content: center;
   background-color: var(--color-primary-bright);
-  border: 2px solid black;
 }
 
 #container-navbar ul {
@@ -154,7 +152,6 @@ body {
 #Container-sidebar {
   padding: 20px;
   background-color: var(--color-secondary-bg);
-  border: 2px solid black;
 }
 
 #logo h1 {
@@ -185,8 +182,8 @@ body {
   padding: 0 20px;
   height: 50px;
   border-radius: 10px;
-  background-color: var(--color-primary);
-  color: white;
+  background-color: white;
+  color: black;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -196,9 +193,9 @@ body {
 
 #fiture .button_link:hover,
 #profil-container form button:hover {
-  background-color: var(--color-secondary-bg);
-  color: black;
-  border: 2px solid black;
+  /* border: 2px solid black; */
+  background-color: var(--color-primary);
+  color: white;
 }
 /* *DASHBOARD STYLING */
 
@@ -247,7 +244,6 @@ body {
   border-radius: 14px;
   background-color: var(--color-primary-bright);
   padding: 10px;
-  border: 2px solid black;
 }
 
 /* BAGIAN STYLING PRFOFIL */

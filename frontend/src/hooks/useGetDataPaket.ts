@@ -27,8 +27,6 @@ export const useGetDataPaket = () => {
 
   useEffect(() => {
     if (!token) {
-      setLoadingPaket(false);
-
       return;
     }
 

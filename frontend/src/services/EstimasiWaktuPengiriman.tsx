@@ -46,7 +46,7 @@ export const EstimasiWaktuPengiriman = ({
     if (jarak && jalur) {
       handleEstimasiWaktuPengiriman();
     }
-  }, [jarak, jalur]);
+  }, [jarak, jalur, setTanggalPengiriman, setTanggalSampai]);
 
   return (
     <>

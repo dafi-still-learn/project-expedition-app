@@ -20,8 +20,6 @@ export const useGetDataLocation = () => {
 
   useEffect(() => {
     if (!token) {
-      setLoadingLocation(false);
-
       return;
     }
 
@@ -36,8 +34,8 @@ export const useGetDataLocation = () => {
         });
 
         setDataLocation(response.data ?? []);
-      } catch (_err) {
-        console.log("terjadi error pada saat mengambil data location");
+      } catch (err) {
+        console.log("terjadi error pada saat mengambil data location", err);
         setDataLocation([]);
       } finally {
         setLoadingLocation(false);

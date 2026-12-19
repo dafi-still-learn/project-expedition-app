@@ -34,7 +34,7 @@ export const GenerateBarcode = ({
     if (id) {
       handleGenerateBarcode();
     }
-  }, [id]);
+  }, [id, pengirim]);
 
   return (
     <>

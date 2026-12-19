@@ -21,8 +21,6 @@ export const useGetDataKurir = () => {
 
   useEffect(() => {
     if (!token) {
-      setLoadingKurir(false);
-
       return;
     }
 
@@ -37,8 +35,8 @@ export const useGetDataKurir = () => {
         });
 
         setDataKurir(response.data ?? []);
-      } catch (_err) {
-        console.log("terjadi error pada saat mengambil data location");
+      } catch (err) {
+        console.log("terjadi error pada saat mengambil data location", err);
         setDataKurir([]);
       } finally {
         setLoadingKurir(false);

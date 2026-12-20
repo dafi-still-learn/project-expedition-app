@@ -175,7 +175,7 @@ body {
   cursor: pointer;
 }
 
-#fiture .button_link {
+.button_link {
   width: 200px;
   padding: 0 20px;
   height: 50px;
@@ -190,8 +190,7 @@ body {
 }
 
 #fiture .button_link:hover,
-#profil-container form button:hover {
-  /* border: 2px solid black; */
+#fiture .button_link:active {
   background-color: var(--color-primary);
   color: white;
 }
@@ -210,6 +209,7 @@ body {
   overflow: auto;
   background-color: var(--color-for-cards);
 }
+
 #container-expedition,
 #dashboard {
   background-color: var(--color-for-cards);
@@ -270,7 +270,6 @@ body {
 .pengiriman-card-detail {
   padding: 20px;
   background-color: var(--color-primary);
-  border: 2px solid black;
 }
 
 .kurir-card-detail li,

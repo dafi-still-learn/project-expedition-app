@@ -13,16 +13,6 @@ function Laporan() {
   const [loading, setLoading] = useState<boolean>(false);
   const [topic, setTopic] = useState<string>("");
 
-  // const formattedLabels =
-  //   filterData.waktu.map((tanggal) => {
-  //     return new Date(tanggal).toLocaleDateString("id-ID", {
-  //       day: "numeric",
-  //       month: "short",
-  //       year: "numeric",
-  //     });
-  //   }) ?? [];
-
-  console.log("ini isi dari filter data ", filterData);
   if (loading) {
     return (
       <>
@@ -38,7 +28,7 @@ function Laporan() {
         id="Container-report"
       >
         <div className="w-full h-full" id="report">
-          <div className="grid gap-6 grid-rows-8 w-full h-full overflow-hidden">
+          <div className="grid gap-6 grid-rows-11 w-full h-full overflow-hidden">
             <div className="row-span-3 report-card">
               <FilterReport
                 setfilterData={setFilterData}
@@ -46,7 +36,7 @@ function Laporan() {
                 setTopicDiagram={setTopic}
               />
             </div>
-            <div className="row-span-5 grid grid-cols-2 gap-4 overflow-y-auto report-card">
+            <div className="row-span-8 grid grid-cols-2 gap-4 overflow-y-auto report-card w-full">
               {filterData &&
               "jumlah" in filterData &&
               filterData.jumlah.length > 0 ? (

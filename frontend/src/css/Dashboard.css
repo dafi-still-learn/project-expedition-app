@@ -5,18 +5,13 @@
   color: black;
 }
 
+#dashboard {
+  padding-bottom: 20px;
+}
+
 #list_pengiriman_dashboard li button {
   height: 30px;
   overflow-x: auto;
-}
-
-#dashboard-card div ul li {
-  display: flex;
-}
-
-#dashboard-card div div ul li {
-  display: flex;
-  align-items: center;
 }
 
 #pendapatan-card ul li {

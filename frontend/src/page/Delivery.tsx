@@ -47,7 +47,7 @@ const Pengiriman = () => {
                   displayData.map((item) => (
                     <ul
                       key={item.id}
-                      className="grid grid-cols-28 cursor-pointer pengiriman-card-detail"
+                      className="grid grid-cols-28 cursor-pointer h-[130px] pengiriman-card-detail"
                       onClick={() => setSelectedItem(item)}
                     >
                       <li className="col-span-2">paket: {item.id}</li>

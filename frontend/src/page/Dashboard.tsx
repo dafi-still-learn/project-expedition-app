@@ -87,7 +87,10 @@ function Dashboard() {
           <NotificationPage setClose={setOpenNotification}></NotificationPage>
         )}
 
-        <div className="grid grid-rows-16 gap-5 overflow-hidden h-[calc(100vh-80px)]">
+        <div
+          className="grid grid-rows-16 gap-5 overflow-hidden h-full w-full p-[20px]"
+          id="dashboard"
+        >
           <Navbar
             openProfilPage={setOpenProfilPage}
             openNotification={setOpenNotification}
@@ -98,8 +101,8 @@ function Dashboard() {
             id="dashboard-card"
           >
             {/* BERISI CARD UNTUK SETIAP FITUR YANG PENTING */}
-            <div className="row-span-1 grid grid-cols-3 gap-2  overflow-hidden">
-              <div className="shadow-lg" id="pendapatan-card">
+            <div className="row-span-1 grid grid-cols-3 gap-2 overflow-hidden w-full h-full">
+              <div className="shadow-lg w-full h-full" id="pendapatan-card">
                 <div>
                   <ul>
                     <li>
@@ -126,13 +129,14 @@ function Dashboard() {
               </div>
               <div className="shadow-lg h-full w-full">
                 <h1>hasil pengiriman</h1>
-                <div>
-                  <h1>pengiriman berhasil:</h1>
-                  <ul></ul>
+                <div className="flex">
+                  <h1>paket diproses: {totalPaket}</h1>
                 </div>
-                <div>
-                  <h1>pengiriman gagal:</h1>
-                  <ul></ul>
+                <div className="flex">
+                  <h1>paket berhasil:</h1>
+                </div>
+                <div className="flex">
+                  <h1>paket gagal:</h1>
                 </div>
               </div>
             </div>

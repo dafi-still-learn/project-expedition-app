@@ -1,5 +1,6 @@
-import { UserCircle, Bell } from "@boxicons/react";
+import { Bell } from "@boxicons/react";
 import React from "react";
+import dafi from "../assets/dafi.jpg";
 
 export const Navbar = ({
   openProfilPage,
@@ -16,14 +17,14 @@ export const Navbar = ({
         <div id="container-navbar" className="w-full h-full">
           <div className="flex justify-between w-full h-full">
             <button
-              className="cursor-pointer flex gap-2 w-full h-full col-span-1"
+              className="cursor-pointer flex gap-2 col-span-1"
               id="button-profil"
               onClick={() => openProfilPage(true)}
             >
-              <UserCircle />
+              <img src={dafi} alt="" className="w-[30px] rounded-[50%]" />
               <h1>Hai, selamat datang {namaUser}</h1>
             </button>
-            <div className="col-span-1">
+            <div className="col-span-1 flex">
               <button
                 className="cursor-pointer"
                 onClick={() => openNotification(true)}

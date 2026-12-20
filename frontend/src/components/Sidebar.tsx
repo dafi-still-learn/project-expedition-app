@@ -11,6 +11,7 @@ import {
 } from "@boxicons/react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import Dafi from "../assets/dafi.jpg";
 
 function Sidebar({ openSettingsUsers }: any) {
   const { role } = useAuth();
@@ -110,8 +111,13 @@ function Sidebar({ openSettingsUsers }: any) {
             )}
           </div>
 
-          <button onClick={openSettingsUsers} className="cursor-pointer">
-            {username}
+          <button
+            onClick={openSettingsUsers}
+            className="cursor-pointer flex gap-4 place-items-center
+          "
+          >
+            <img src={Dafi} alt="" className="w-[30px] rounded-[50%]" />{" "}
+            <h1>{username}</h1>
           </button>
         </div>
       </div>

@@ -1,12 +1,12 @@
 // TEMPAT MENAMPILKAN DATA PENTING DARI DATABASE
 import { Outlet } from "react-router-dom";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import Setting from "../page/Setting";
 import Sidebar from "../components/Sidebar";
 import { SettingUsers } from "../components/SettingsUsers";
 
-function ExpeditionPage() {
+export default function Layout(): React.JSX.Element {
   const location = useLocation();
 
   const [openSetting, setOpenSetting] = useState<boolean>(false);
@@ -17,12 +17,10 @@ function ExpeditionPage() {
   return (
     <>
       <div
-        className="flex w-screen h-screen overflow-hidden p-2"
+        className="w-screen h-screen overflow-hidden p-2 grid grid-cols-10"
         id="container-expedition"
       >
         <Sidebar openSettingsUsers={() => sethandleUsersSettings(true)} />
-
-        <Outlet context={{ location, openSetting }} />
 
         {openSetting && <Setting onClose={() => setOpenSetting(false)} />}
 
@@ -32,9 +30,10 @@ function ExpeditionPage() {
             closeSettingsUsers={sethandleUsersSettings}
           ></SettingUsers>
         )}
+        <div>
+          <Outlet context={{ location, openSetting }} />
+        </div>
       </div>
     </>
   );
 }
-
-export default ExpeditionPage;

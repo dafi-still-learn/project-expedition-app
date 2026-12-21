@@ -7,7 +7,7 @@ import ResetPasswordToken from "./page/ResetPasswordToken";
 import { verifyEmail as VerifyEmail } from "./page/verifyEmail";
 import Register from "./page/Register";
 import { Navigate } from "react-router-dom";
-import ExpeditionPage from "./api/ApiExpedition";
+import Layout from "./api/Layout";
 import Pengiriman from "./page/Delivery";
 import Buat_pengiriman from "./page/MakeDelivery";
 import Buat_kurir from "./page/MakeKurir";
@@ -20,25 +20,26 @@ import Pembayaran from "./page/Payment";
 import Laporan from "./page/Report";
 import Dashboard from "./page/Dashboard";
 import ProtectedRoute from "./auth/ProctedRoute";
-import RoleRoute from "./auth/RoleRoute";
-// import { AuthContext } from "./auth/AuthContext";
 
 function App() {
   return (
     <>
       <Routes>
         {/* <AuthContext> */}
-        <Route path="*" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/lupa_password" element={<LupaPassword />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/reset-password" element={<ResetPasswordToken />} />
-        <Route path="/" element={<ExpeditionPage />}>
-          {/* PAGE YANG BISA DIAKSES OLEH ADMIN */}
-          <Route element={<ProtectedRoute />}>
-            <Route element={<RoleRoute allowedRoles={["ADMIN", "OPERATOR"]} />}>
-              <Route path="dashboard" element={<Dashboard />} />
+
+        <Route path="/" element={<ProtectedRoute />}>
+          <Route
+            element={<ProtectedRoute allowedRoles={["ADMIN", "OPERATOR"]} />}
+          >
+            <Route element={<Layout />}>
+              {/* PAGE YANG BISA DIAKSES OLEH ADMIN */}
+
+              <Route index element={<Navigate to="/dashboard" replace />} />
               <Route path="buat_pengiriman" element={<Buat_pengiriman />} />
               <Route path="buat_kurir" element={<Buat_kurir />} />
               <Route path="lacak_paket" element={<Lacak_paket />} />
@@ -46,8 +47,9 @@ function App() {
             </Route>
           </Route>
 
-          <Route element={<ProtectedRoute />}>
-            <Route element={<RoleRoute allowedRoles={["ADMIN"]} />}>
+          <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
+            <Route element={<Layout />}>
+              <Route path="dashboard" element={<Dashboard />} />
               <Route path="laporan" element={<Laporan />} />
               <Route path="buat_mitra" element={<Buat_mitra />} />
               <Route path="pengiriman" element={<Pengiriman />} />
@@ -63,6 +65,7 @@ function App() {
         </Route>
         {/* BAGIAN PAGE PAGE FITUR APP */}
         {/* </AuthContext> */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </>
   );

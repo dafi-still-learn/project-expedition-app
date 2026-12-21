@@ -42,17 +42,6 @@ function Pelanggan() {
                   <li className="col-span-4">
                     tujuan pengiriman: {item.tujuan_pengiriman}
                   </li>
-                  {/* <li className="col-span-5">
-                    tanggal pengiriman:
-                    {item.tanggal_pengiriman
-                      ? typeof item.tanggal_pengiriman === "object" &&
-                        item.tanggal_pengiriman instanceof Date
-                        ? item.tanggal_pengiriman.toLocaleDateString("id-ID")
-                        : new Date(item.tanggal_pengiriman).toLocaleDateString(
-                            "id-ID",
-                          )
-                      : "Belum ada"}
-                  </li> */}
                   <li className="col-span-4">
                     harga pengiriman: {item.harga_paket}
                   </li>

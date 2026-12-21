@@ -9,6 +9,7 @@ import React, {
   useMemo,
 } from "react";
 import { validateRole, getAccessTokenRefresh } from "../api/AuthApi";
+import { C } from "@boxicons/react";
 
 type ValueProps = {
   role: string | null;
@@ -115,6 +116,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
     isInisasi.current = true;
 
+    const timerId = setTimeout(() => {
+      alert("terjadi pengecekkan pada authectication");
+      setLoading(false);
+      setToken(null);
+      setRole(null);
+    }, 5000);
+
     (async () => {
       try {
         const result_access_token = await getTokenRefresh();
@@ -139,6 +147,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setLoading(false);
       }
     })();
+
+    return () => clearTimeout(timerId);
   }, [getTokenRefresh, refreshRole]);
 
   // PROSES RENDER DARI LOGIN KETIKA BARU MEMBUAT TOKEN BARU
@@ -174,7 +184,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setToken(null);
     setLoading(true);
     setTokenFromLogin(null);
+
+    isInisasi.current = false;
   }, []);
+
+  // RESET TOKEN JIKA KADALUARSA
+  useEffect(() => {
+    if (!token) {
+      return;
+    }
+
+    const EXPIRATION_TIME = 60 * 60 * 100;
+
+    const timer = setTimeout(() => {
+      alert("sesi ada telah berakhir, silahkan login kembali");
+      logout();
+    }, EXPIRATION_TIME);
+
+    return () => clearTimeout(timer);
+  }, [token, logout]);
 
   const isAuthenticated = Boolean(role && token);
 

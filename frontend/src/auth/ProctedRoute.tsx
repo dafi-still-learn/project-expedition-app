@@ -2,8 +2,12 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
-export default function ProtectedRoute() {
-  const { isAuthenticated, loading } = useAuth();
+interface ProtectedRouteProps {
+  allowedRoles?: string[];
+}
+
+export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
+  const { isAuthenticated, loading, role } = useAuth();
 
   console.count("ProtectedRoute di-render");
 
@@ -17,6 +21,10 @@ export default function ProtectedRoute() {
 
   if (!isAuthenticated) {
     return <Navigate to={"/login"} replace />;
+  }
+
+  if (allowedRoles && !allowedRoles.includes(role)) {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <Outlet />;

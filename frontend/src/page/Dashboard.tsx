@@ -52,9 +52,9 @@ function Dashboard() {
         return sum + value;
       }, 0);
 
-      setTotalIncome(income);
-      setTotalExpense(expense);
-      setSisaSaldo(income - expense);
+      setTotalIncome(expense);
+      setTotalExpense(income);
+      setSisaSaldo(expense - income);
 
       setTotalPaket(jumlahPelanggan);
     };

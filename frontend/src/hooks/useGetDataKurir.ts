@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
+import { useQuery } from "@tanstack/react-query";
 
 type dataKurirProps = {
   id: number;
@@ -15,39 +15,22 @@ type dataKurirProps = {
 };
 
 export const useGetDataKurir = () => {
-  const [dataKurir, setDataKurir] = useState<dataKurirProps[]>([]);
-  const [loadingKurir, setLoadingKurir] = useState<boolean>(true);
   const { token } = useAuth();
 
-  useEffect(() => {
-    if (!token) {
-      return;
-    }
+  const {
+    data: dataKurir = [],
+    isLoading: loadingKurir,
+    error,
+  } = useQuery<dataKurirProps[]>({
+    queryKey: ["kurir", token],
+    queryFn: async () => {
+      const response = await baseURL.get("/kurir/all_data", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      return response.data ?? [];
+    },
+    enabled: !!token,
+  });
 
-    const fetchData = async () => {
-      try {
-        if (!token) return;
-
-        const response = await baseURL.get("/kurir/all_data", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        setDataKurir(response.data ?? []);
-      } catch (err) {
-        console.log("terjadi error pada saat mengambil data location", err);
-        setDataKurir([]);
-      } finally {
-        setLoadingKurir(false);
-      }
-    };
-
-    fetchData();
-  }, [token]);
-
-  return {
-    dataKurir,
-    loadingKurir,
-  };
+  return { dataKurir, loadingKurir, error };
 };

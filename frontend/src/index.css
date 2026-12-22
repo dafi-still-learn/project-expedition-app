@@ -31,7 +31,8 @@ html[data-theme="dark"] h4,
 html[data-theme="dark"] h5,
 html[data-theme="dark"] h6,
 html[data-theme="dark"] p,
-html[data-theme="dark"] li {
+html[data-theme="dark"] li,
+html[data-theme="dark"] .dashboard-card {
   color: #e5e5e5;
 }
 

@@ -12,6 +12,8 @@
   "dependencies": {
     "@boxicons/react": "^1.0.3",
     "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-query-devtools": "^5.108.9",
     "apexmaps": "^0.4.0",
     "axios": "^1.20.0",
     "chart.js": "^4.5.1",

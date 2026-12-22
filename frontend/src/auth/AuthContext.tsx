@@ -9,7 +9,6 @@ import React, {
   useMemo,
 } from "react";
 import { validateRole, getAccessTokenRefresh } from "../api/AuthApi";
-import { C } from "@boxicons/react";
 
 type ValueProps = {
   role: string | null;

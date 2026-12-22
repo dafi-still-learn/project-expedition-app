@@ -25,49 +25,96 @@ function App() {
   return (
     <>
       <Routes>
-        {/* <AuthContext> */}
+        {/* Public routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/lupa_password" element={<LupaPassword />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/reset-password" element={<ResetPasswordToken />} />
 
+        {/* Protected routes - semua butuh autentikasi */}
         <Route path="/" element={<ProtectedRoute />}>
-          <Route
-            element={<ProtectedRoute allowedRoles={["ADMIN", "OPERATOR"]} />}
-          >
-            <Route element={<Layout />}>
-              {/* PAGE YANG BISA DIAKSES OLEH ADMIN */}
+          <Route element={<Layout />}>
+            {/* Halaman yang bisa diakses ADMIN dan OPERATOR */}
+            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="buat_pengiriman" element={<Buat_pengiriman />} />
+            <Route path="buat_kurir" element={<Buat_kurir />} />
+            <Route path="lacak_paket" element={<Lacak_paket />} />
+            <Route path="lokasi" element={<Lokasi />} />
 
-              <Route index element={<Navigate to="/dashboard" replace />} />
-              <Route path="buat_pengiriman" element={<Buat_pengiriman />} />
-              <Route path="buat_kurir" element={<Buat_kurir />} />
-              <Route path="lacak_paket" element={<Lacak_paket />} />
-              <Route path="lokasi" element={<Lokasi />} />
-            </Route>
-          </Route>
+            {/* Halaman yang HANYA bisa diakses ADMIN */}
 
-          <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
-            <Route element={<Layout />}>
-              <Route path="dashboard" element={<Dashboard />} />
+            <Route
+              element={
+                <ProtectedRoute allowedRoles={["ADMIN"]}></ProtectedRoute>
+              }
+            >
               <Route path="laporan" element={<Laporan />} />
-              <Route path="buat_mitra" element={<Buat_mitra />} />
               <Route path="pengiriman" element={<Pengiriman />} />
-              <Route path="pelanggan" element={<Pelanggan />} />
               <Route path="kurir" element={<Kurir />} />
+              <Route path="pelanggan" element={<Pelanggan />} />
               <Route path="pembayaran" element={<Pembayaran />} />
+              <Route path="buat_mitra" element={<Buat_mitra />} />
+              <Route path="buat_kurir" element={<Buat_kurir />} />
             </Route>
+
+            {/* <Route
+              path="laporan"
+              element={
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                  <Laporan />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="buat_mitra"
+              element={
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                  <Buat_mitra />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="pengiriman"
+              element={
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                  <Pengiriman />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="pelanggan"
+              element={
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                  <Pelanggan />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="kurir"
+              element={
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                  <Kurir />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="pembayaran"
+              element={
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                  <Pembayaran />
+                </ProtectedRoute>
+              }
+            /> */}
           </Route>
-
-          {/* PAGE YANG BISA DIAKSES OLEH ADMIN DAN OPERATOR */}
-
-          {/* PAGE YANG BISA DIAKSES OLEH OPERATOR */}
         </Route>
-        {/* BAGIAN PAGE PAGE FITUR APP */}
-        {/* </AuthContext> */}
+
+        {/* Catch-all - harus di paling bawah */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </>
   );
 }
+
 export default App;

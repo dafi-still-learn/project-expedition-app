@@ -17,7 +17,7 @@ export default function Layout(): React.JSX.Element {
   return (
     <>
       <div
-        className="w-screen h-screen overflow-hidden p-2 grid grid-cols-10"
+        className="w-screen h-screen overflow-hidden flex"
         id="container-expedition"
       >
         <Sidebar openSettingsUsers={() => sethandleUsersSettings(true)} />
@@ -30,9 +30,8 @@ export default function Layout(): React.JSX.Element {
             closeSettingsUsers={sethandleUsersSettings}
           ></SettingUsers>
         )}
-        <div>
-          <Outlet context={{ location, openSetting }} />
-        </div>
+
+        <Outlet context={{ location, openSetting }} />
       </div>
     </>
   );

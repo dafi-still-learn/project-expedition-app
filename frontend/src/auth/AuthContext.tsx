@@ -17,6 +17,7 @@ type ValueProps = {
   login: (newToken: string, newRole?: string) => void;
   logout: () => void;
   token: string | null;
+  setLoading: (value: boolean) => void;
 };
 const AuthContext = createContext(null);
 
@@ -213,6 +214,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       login,
       logout,
       token,
+      setLoading,
     }),
     [role, loading, isAuthenticated, token],
   );

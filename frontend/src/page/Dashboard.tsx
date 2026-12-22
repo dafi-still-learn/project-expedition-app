@@ -77,7 +77,7 @@ function Dashboard() {
 
   return (
     <>
-      <section className="w-screen h-screen" id="Container-dashboard">
+      <section id="Container-dashboard">
         {openProfil && (
           <Profil onComplete={() => setOpenProfil(false)}></Profil>
         )}

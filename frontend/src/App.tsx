@@ -58,55 +58,6 @@ function App() {
               <Route path="buat_mitra" element={<Buat_mitra />} />
               <Route path="buat_kurir" element={<Buat_kurir />} />
             </Route>
-
-            {/* <Route
-              path="laporan"
-              element={
-                <ProtectedRoute allowedRoles={["ADMIN"]}>
-                  <Laporan />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="buat_mitra"
-              element={
-                <ProtectedRoute allowedRoles={["ADMIN"]}>
-                  <Buat_mitra />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="pengiriman"
-              element={
-                <ProtectedRoute allowedRoles={["ADMIN"]}>
-                  <Pengiriman />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="pelanggan"
-              element={
-                <ProtectedRoute allowedRoles={["ADMIN"]}>
-                  <Pelanggan />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="kurir"
-              element={
-                <ProtectedRoute allowedRoles={["ADMIN"]}>
-                  <Kurir />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="pembayaran"
-              element={
-                <ProtectedRoute allowedRoles={["ADMIN"]}>
-                  <Pembayaran />
-                </ProtectedRoute>
-              }
-            /> */}
           </Route>
         </Route>
 

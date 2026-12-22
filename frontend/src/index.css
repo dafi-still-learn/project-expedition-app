@@ -196,6 +196,12 @@ body {
 }
 /* *DASHBOARD STYLING */
 
+#container-expedition,
+#dashboard {
+  background-color: var(--color-for-cards);
+  overflow: hidden;
+}
+
 #Container-dashboard,
 #Container-make-delivery,
 #Container-track-packet,
@@ -208,12 +214,8 @@ body {
   margin: 10px 50px 20px 300px;
   overflow: auto;
   background-color: var(--color-for-cards);
-}
-
-#container-expedition,
-#dashboard {
-  background-color: var(--color-for-cards);
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
 }
 
 #make-delivery,

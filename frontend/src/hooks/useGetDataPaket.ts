@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
 
@@ -21,39 +21,23 @@ type dataPaketProps = {
 };
 
 export const useGetDataPaket = () => {
-  const [dataPaket, setDataPaket] = useState<dataPaketProps[]>([]);
-  const [loadingPaket, setLoadingPaket] = useState<boolean>(true);
   const { token } = useAuth();
 
-  useEffect(() => {
-    if (!token) {
-      return;
-    }
+  const {
+    data: dataPaket = [],
+    isLoading: loadingPaket,
+    error,
+  } = useQuery<dataPaketProps[]>({
+    queryKey: ["Paket", token],
+    queryFn: async () => {
+      const response = await baseURL.get("/paket/all", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    const fetchData = async () => {
-      try {
-        if (!token) return;
+      return response.data ?? [];
+    },
+  });
 
-        const response = await baseURL.get("/packet/all", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        setDataPaket(response.data ?? []);
-      } catch (err) {
-        console.log("terjadi error pada saat pengambilan data", err);
-        setDataPaket([]);
-      } finally {
-        setLoadingPaket(false);
-      }
-    };
-
-    fetchData();
-  }, [token]);
-
-  return {
-    dataPaket,
-    loadingPaket,
-  };
+  console.log("isi dari data pkat", dataPaket);
+  return { dataPaket, loadingPaket, error };
 };

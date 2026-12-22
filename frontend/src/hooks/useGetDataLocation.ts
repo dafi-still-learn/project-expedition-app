@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import baseURL from "../api/Axios";
 import { useAuth } from "../auth/AuthContext";
 
@@ -14,39 +14,24 @@ type dataLocationProps = {
 };
 
 export const useGetDataLocation = () => {
-  const [dataLocation, setDataLocation] = useState<dataLocationProps[]>([]);
-  const [loadingLocation, setLoadingLocation] = useState<boolean>(true);
   const { token } = useAuth();
 
-  useEffect(() => {
-    if (!token) {
-      return;
-    }
+  const {
+    data: dataLocation = [],
+    isLoading: loadingLocation,
+    error,
+  } = useQuery<dataLocationProps[]>({
+    queryKey: ["location", token],
+    queryFn: async () => {
+      const response = await baseURL.get("/mitra/all_data", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    const fetchData = async () => {
-      try {
-        if (!token) return;
+      return response.data ?? [];
+    },
 
-        const response = await baseURL.get("/mitra/all_data", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+    enabled: !!token,
+  });
 
-        setDataLocation(response.data ?? []);
-      } catch (err) {
-        console.log("terjadi error pada saat mengambil data location", err);
-        setDataLocation([]);
-      } finally {
-        setLoadingLocation(false);
-      }
-    };
-
-    fetchData();
-  }, [token]);
-
-  return {
-    dataLocation,
-    loadingLocation,
-  };
+  return { dataLocation, loadingLocation, error };
 };

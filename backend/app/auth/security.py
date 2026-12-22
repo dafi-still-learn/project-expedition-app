@@ -45,7 +45,8 @@ def hash_password(password: str):
 # fungsi ini mengecek apakah password yang dimasukkan sama dengan password yang di hash dari database
 def verify_password(hashed_password: str, password: str):
     try:
-        return ph.verify(hashed_password, password)
+        ph.verify(hashed_password, password)
+        return True
     except Exception as e: 
         print(f"Password verification failed: {e}")
         return False

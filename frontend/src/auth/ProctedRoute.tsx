@@ -23,7 +23,7 @@ export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
       if (typeof setLoading === "function") {
         setLoading(false);
       }
-    }, 5000);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, [loading, setLoading]);

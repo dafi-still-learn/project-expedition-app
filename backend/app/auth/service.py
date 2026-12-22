@@ -1,8 +1,8 @@
 # MEMBUAT FITUR YANG BERHUBUNGNA DENGAN TOKEN SEPERTI REFRESH TOKEN DAN VERIFIKASI TOKEN
-import psycopg2 as ps
+from fastapi import HTTPException
+from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
 import jwt
 from time import time
-import re
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from app.users.akun.models import Akun
@@ -63,18 +63,30 @@ def make_access_token(private_key):
     return access_token
 
 def verify_access_token(db: Session, access_token, public_key):
-    data_token = jwt.decode(access_token, public_key, algorithms="RS256")
+    try:
+        data_token = jwt.decode(access_token, public_key, algorithms="RS256")
+    except ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token sudah kedaluwarsa")          
+    except InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Token tidak valid")
+    except Exception as e:
+        # Log error untuk debugging, lalu beri respons umum
+        print(f"Unexpected error in verify_access_token: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="Terjadi error pada verifikasi token"
+        )
 
-    if data_token:
-        try:
-            rows = db.execute(select(Akun).where(Akun.id == data_token['sub'])).first()
 
-            if rows:
-                return data_token
-            else:
-                print("data tidak ditemukan")
-        except Exception as e:
-            print(e)
+    rows = db.execute(select(Akun).where(Akun.id == data_token['sub'])).first()
+
+    if rows:
+        return data_token
+    else:
+        print("data tidak ditemukan")
+        raise HTTPException(status_code=401, detail="Token Invalid")
+       
+    
             
 def check_role_user_token(db: Session, access_token, public_key):
     data_token = jwt.decode(access_token, public_key, algorithms=["RS256"])

@@ -28,7 +28,7 @@ export const useGetDataPaket = () => {
     isLoading: loadingPaket,
     error,
   } = useQuery<dataPaketProps[]>({
-    queryKey: ["Paket", token],
+    queryKey: ["paket", token],
     queryFn: async () => {
       const response = await baseURL.get("/packet/all", {
         headers: { Authorization: `Bearer ${token}` },
@@ -39,6 +39,5 @@ export const useGetDataPaket = () => {
     enabled: !!token,
   });
 
-  console.log("isi dari data pkat", dataPaket);
   return { dataPaket, loadingPaket, error };
 };

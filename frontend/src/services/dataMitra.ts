@@ -1,35 +1,50 @@
 import baseURL from "../api/Axios";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "../auth/AuthContext";
+import { toast } from "react-toastify";
 
-export const postDataMitra = async (
-  token: string,
-  nameWilayah: string,
-  alamatMitra: string,
-  jumlahKaryawan: string,
-  statusMitra: string,
-  idWilayah: string,
-) => {
-  try {
-    const response = await baseURL.post(
-      "/mitra/input_mitra",
-      {
-        nama_wilayah_mitra: nameWilayah,
-        alamat_mitra: alamatMitra,
-        jumlah_karyawan_mitra: parseInt(jumlahKaryawan, 10) || 0,
-        status_mitra: statusMitra,
-        id_wilayah_mitra: idWilayah,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
+type CreateMitraProps = {
+  nameWilayah: string;
+  alamatMitra: string;
+  jumlahKaryawan: string;
+  statusMitra: string;
+  idWilayah: string;
+};
+
+export const usePostDataMitra = () => {
+  const { token } = useAuth();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (newMitra: CreateMitraProps) => {
+      const response = await baseURL.post(
+        "/mitra/input_mitra",
+        {
+          nama_wilayah_mitra: newMitra.nameWilayah,
+          alamat_mitra: newMitra.alamatMitra,
+          jumlah_karyawan_mitra: parseInt(newMitra.jumlahKaryawan, 10) || 0,
+          status_mitra: newMitra.statusMitra,
+          id_wilayah_mitra: newMitra.idWilayah,
         },
-        withCredentials: true,
-      },
-    );
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          withCredentials: true,
+        },
+      );
+      return response.data;
+    },
 
-    console.log("INI ISI RESPONSE DARI PENGIRIMAN MITRA", response);
-    return response;
-  } catch (err) {
-    console.log("TERJADI ERROR KETIKA MENGIRIM DATA MITRA KE BACKEND", err);
-    throw err;
-  }
+    onSuccess: (data) => {
+      if (data?.message?.includes(false)) {
+        toast.warning("data sudah digunakan");
+      } else {
+        toast.success("Mitra berhasil ditambahkan");
+        queryClient.invalidateQueries({ queryKey: ["mitra"] });
+      }
+    },
+
+    onError: (err) => {
+      toast.error("Gagal: " + err.message);
+    },
+  });
 };

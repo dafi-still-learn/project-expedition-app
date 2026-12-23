@@ -1,9 +1,8 @@
 import React, { useState, useEffect, FormEvent } from "react";
 import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
-import { postDataMitra } from "../services/dataMitra";
+import { usePostDataMitra } from "../services/dataMitra";
 import { ConfirmPay } from "./ConfirmPay";
 import { HandlePembayaran } from "../services/MetodePembayaran";
-import { useAuth } from "../auth/AuthContext";
 
 type FormDeliveryProps = {
   setNameWilayahMitraD: (value: string) => void;
@@ -18,6 +17,8 @@ function FormMakeMitra({
   setJumlahKaryawanMitraD,
   setStatusMitraD,
 }: FormDeliveryProps): React.JSX.Element {
+  const { mutate: postMitra, isPending } = usePostDataMitra();
+
   const [handleConfirm, setHandleConfirm] = useState<boolean>(false);
   const [handlePayment, setHandelPayment] = useState<boolean>(false);
 
@@ -27,8 +28,6 @@ function FormMakeMitra({
   const [statusMitra, setStatusMitra] = useState<string>("");
 
   const [idWilayahMitra, setIdWilayahMitra] = useState<string>("");
-
-  const { token } = useAuth();
 
   // console.log("isi dari jarak", jarak);
   useEffect(() => {
@@ -50,16 +49,14 @@ function FormMakeMitra({
     ) {
       console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
     } else {
-      const result = await postDataMitra(
-        token,
-        nameWilayah,
-        alamatMitra,
-        jumlahKaryawan,
-        statusMitra,
-        idWilayahMitra,
-      );
+      postMitra({
+        nameWilayah: nameWilayah,
+        alamatMitra: alamatMitra,
+        jumlahKaryawan: jumlahKaryawan,
+        statusMitra: statusMitra,
+        idWilayah: idWilayahMitra,
+      });
 
-      console.log("ini isi dari data pengiriman ", result);
       setHandleConfirm(true);
     }
   };
@@ -130,8 +127,12 @@ function FormMakeMitra({
               </select>
             </label>
           </div>
-          <button type="submit" className="w-[200px] h-[50px] button-form">
-            daftar kurir
+          <button
+            type="submit"
+            className="w-[200px] h-[50px] button-form"
+            disabled={isPending}
+          >
+            {isPending ? "Menyimpan..." : "Simpan Kurir"}
           </button>
         </form>
       </div>

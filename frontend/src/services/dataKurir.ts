@@ -36,16 +36,18 @@ export const usePostDataKurir = () => {
       return response.data;
     },
     onSuccess: (data) => {
-      if (data?.message?.includes(true)) {
-        toast.warning("data sudah digunakan");
+      // Backend mengembalikan 200 tapi flag success false (mis. duplikat)
+      if (data?.success === false || data?.message?.toLowerCase()?.includes("sudah")) {
+        toast.warning("⚠️ Data sudah digunakan!");
       } else {
-        toast.success("Kurir berhasil ditambahkan!");
+        toast.success("✅ Kurir berhasil ditambahkan!");
         queryClient.invalidateQueries({ queryKey: ["kurir"] });
       }
     },
 
-    onError: (err) => {
-      toast.error("Gagal: " + err.message);
+    onError: (err: any) => {
+      const msg = err?.response?.data?.message ?? err.message ?? "Gagal menambahkan kurir";
+      toast.error("❌ " + msg);
     },
   });
 };

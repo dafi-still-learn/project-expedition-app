@@ -1,9 +1,9 @@
 import React, { useState, useEffect, FormEvent } from "react";
 import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
-import { postDataPaket } from "../services/dataPengiriman";
+import { usePostDataPaket } from "../services/dataPengiriman";
 import { ConfirmPay } from "./ConfirmPay";
 import { HandlePembayaran } from "../services/MetodePembayaran";
-import { useAuth } from "../auth/AuthContext";
+import { toast } from "react-toastify";
 
 type FormDeliveryProps = {
   setNameD: (value: string) => void;
@@ -49,6 +49,8 @@ function FormDelivery({
   setIdTujuanD,
   setIdPaketD,
 }: FormDeliveryProps): React.JSX.Element {
+  const { mutate: postPaket, isPending } = usePostDataPaket();
+
   const [handleConfirm, setHandleConfirm] = useState<boolean>(false);
   const [handlePayment, setHandelPayment] = useState<boolean>(false);
 
@@ -67,8 +69,6 @@ function FormDelivery({
   const [idTujuan, setIdTujuan] = useState<string>("");
 
   const [idPaket, setIdPaket] = useState<number>(0);
-
-  const { token } = useAuth();
 
   console.log("tanggal pengiriman", typeof tanggalPengirimanD);
   console.log("tanggal sampai", tanggalSampaiD);
@@ -127,7 +127,7 @@ function FormDelivery({
     setIdPaketD,
   ]);
 
-  const handleDataPengiriman = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleDataPengiriman = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (
@@ -148,44 +148,54 @@ function FormDelivery({
       tanggalSampaiD == null ||
       hargaPengirimanD == null
     ) {
-      console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
-    } else {
-      const result = await postDataPaket(
-        token,
-        name,
-        pengirim,
-        jenis,
-        jumlah,
-        asal,
-        tujuan,
-        berat,
-        jalur,
-        jarak,
-        nomorHpPengirim,
-        nomorHpPenerima,
-        tanggalPengirimanD,
-        tanggalSampaiD,
-        hargaPengirimanD,
-      );
-
-      console.log("ini isi dari data pengiriman ", result);
-      const id_paket = result?.data?.result?.id_paket;
-
-      console.log("ini id paket ", id_paket);
-      setIdPaket(id_paket);
-      setHandleConfirm(true);
-
-      setName("");
-      setPengirim("");
-      setJenis("");
-      setJumlah(0);
-      setAsal("");
-      setTujuan("");
-      setBerat(0);
-      setJalur("");
-      setNomorHpPengirim("");
-      setNomorHpPenerima("");
+      toast.error("Semua field wajib diisi dengan benar!");
+      return;
     }
+
+    postPaket(
+      {
+        name: name,
+        pengirim: pengirim,
+        jenis: jenis,
+        jumlah: jumlah,
+        asal: asal,
+        tujuan: tujuan,
+        berat: berat,
+        jalur: jalur,
+        jarak: jarak,
+        nomorHpPengiriman: nomorHpPengirim,
+        nomorHpPenerima: nomorHpPenerima,
+        tanggalPengirimanD: tanggalPengirimanD,
+        tanggalSampaiD: tanggalSampaiD,
+        hargaPengirimanD: hargaPengirimanD,
+      },
+      {
+        // Toast (sukses/duplikat/error) ditangani di dalam hook usePostDataPaket
+        onSuccess: (data) => {
+          if (data?.success === false) {
+            return; // sudah ditangani oleh hook (warning/error toast)
+          }
+
+          if (data?.id) {
+            setIdPaket(data?.id);
+          }
+
+          setHandleConfirm(true);
+
+          // reset form
+          setName("");
+          setPengirim("");
+          setJenis("");
+          setJumlah(0);
+          setAsal("");
+          setTujuan("");
+          setBerat(0);
+          setJalur("");
+          setNomorHpPengirim("");
+          setNomorHpPenerima("");
+        },
+      },
+    );
   };
 
   // UNTUK TOMBOL YANG MENGATUR MEMASTIKAN BAHWA PEMERITAHUAN PENGISIAN DATA TELAH DIBACA OLEH USER
@@ -310,8 +320,12 @@ function FormDelivery({
               />
             </label>
           </div>
-          <button type="submit" className="w-[200px] h-[50px] button-form">
-            bayar
+          <button
+            type="submit"
+            disabled={isPending}
+            className="w-[200px] h-[50px] button-form"
+          >
+            {isPending ? "Menyimpan..." : "bayar"}
           </button>
         </form>
       </div>

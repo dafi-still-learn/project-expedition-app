@@ -3,6 +3,7 @@ import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
 import { usePostDataKurir } from "../services/dataKurir";
 import { ConfirmKurir } from "./ConfirmKurir";
 import { ConfirmAlertKurir } from "./AlertFormKurir";
+import { toast } from "react-toastify";
 
 type FormDeliveryProps = {
   setNameD: (value: string) => void;
@@ -45,22 +46,41 @@ function FormMakeKurir({
     setAlamatKurirD(alamat);
   }, [name, jalur, daerah, status, nomorHP, alamat]);
 
-  const handleDataPengiriman = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleDataPengiriman = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!name || !jalur || !daerah || !status || !nomorHP || !alamat) {
-      console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
+      toast.error("Semua field wajib diisi dengan benar!");
       return;
-    } else {
-      postKurir({
+    }
+
+    postKurir(
+      {
         name: name,
         jalur: jalur,
         daerah: daerah,
         status: status,
         nomorHP: nomorHP,
         alamat: alamat,
-      });
-    }
+      },
+      {
+        onSuccess: (data) => {
+          if (data?.success === false) {
+            return; // sudah ditangani oleh hook
+          }
+
+          toast.success("✅ Kurir berhasil ditambahkan!");
+
+          // reset form
+          setName("");
+          setJalurKurir("");
+          setDaerahKurir("");
+          setStatusKurir("");
+          setNomorHpKurir("");
+          setAlamatKurir("");
+        },
+      }
+    );
   };
 
   const handleConfirmAlertToggle = () => {

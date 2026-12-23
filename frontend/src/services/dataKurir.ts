@@ -1,36 +1,47 @@
 import baseURL from "../api/Axios";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "../auth/AuthContext";
+import { toast } from "react-toastify";
 
-export const postDataKurir = async (
-  token: string,
-  name: string,
-  jalur: string,
-  daerah: string,
-  status: string,
-  nomorHP: string,
-  alamat: string,
-) => {
-  try {
-    const response = await baseURL.post(
-      "/kurir/input_kurir",
-      {
-        nama_kurir: name,
-        jalur_kurir: jalur,
-        daerah_kurir: daerah,
-        status_kurir: status,
-        nomor_hp_kurir: nomorHP,
-        alamat_kurir: alamat,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
+type CreateKurirProps = {
+  name: string;
+  jalur: string;
+  daerah: string;
+  status: string;
+  nomorHP: string;
+  alamat: string;
+};
+
+export const usePostDataKurir = () => {
+  const { token } = useAuth();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (newKurir: CreateKurirProps) => {
+      const response = await baseURL.post(
+        "/kurir/input_kurir",
+        {
+          nama_kurir: newKurir.name,
+          jalur_kurir: newKurir.jalur,
+          daerah_kurir: newKurir.daerah,
+          status_kurir: newKurir.status,
+          nomor_hp_kurir: newKurir.nomorHP,
+          alamat_kurir: newKurir.alamat,
         },
-        withCredentials: true,
-      },
-    );
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          withCredentials: true,
+        },
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success("Kurir berhasil ditambahkan!");
+      queryClient.invalidateQueries({ queryKey: ["kurir"] });
+    },
 
-    console.log("INI ISI RESPONSE DARI PENGIRIMNA PAKET", response);
-    return response;
-  } catch (err) {
-    console.log("TERJADI ERROR KETIKA MENGIRIM DATA PAKET KE BACKEND", err);
-  }
+    onError: (err) => {
+      toast.error("Gagal: " + err.message);
+    },
+  });
 };

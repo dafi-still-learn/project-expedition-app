@@ -9,6 +9,9 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.js";
 import { AuthProvider } from "./auth/AuthContext.js";
 
+import "react-toastify/dist/ReactToastify.css";
+import { Toaster } from "react-hot-toast";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -32,6 +35,8 @@ createRoot(document.getElementById("root") as HTMLElement).render(
       <AuthProvider>
         <BrowserRouter>
           <App />
+
+          <Toaster position="top-right" />
         </BrowserRouter>
       </AuthProvider>
       <ReactQueryDevtools initialIsOpen={false} />

@@ -1,10 +1,9 @@
 import React, { useState, useEffect, FormEvent } from "react";
 import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
-import { postDataKurir } from "../services/dataKurir";
+import { usePostDataKurir } from "../services/dataKurir";
 import { ConfirmKurir } from "./ConfirmKurir";
 import { ConfirmAlertKurir } from "./AlertFormKurir";
-import { HandlePembayaran } from "../services/MetodePembayaran";
-import { useAuth } from "../auth/AuthContext";
+import { toast } from "react-toastify";
 
 type FormDeliveryProps = {
   setNameD: (value: string) => void;
@@ -23,12 +22,10 @@ function FormMakeKurir({
   setNomorHpKurirD,
   setAlamatKurirD,
 }: FormDeliveryProps): React.JSX.Element {
+  const { mutate: postKurir, isPending, isSuccess, reset } = usePostDataKurir();
+
   const [handleConfirm, setHandleConfirm] = useState<boolean>(false);
   const [handleConfirmAlert, setHandleConfirmAlert] = useState<boolean>(false);
-
-  const [result, setResult] = useState<boolean>(false);
-
-  const [loading, setLoading] = useState<boolean>(true);
 
   const [name, setName] = useState<string>("");
   const [jalur, setJalurKurir] = useState<string>("");
@@ -38,8 +35,6 @@ function FormMakeKurir({
   const [alamat, setAlamatKurir] = useState<string>("");
 
   const [idDaerahKurir, setIdDaerahKurir] = useState<string>("");
-
-  const { token } = useAuth();
 
   // console.log("isi dari jarak", jarak);
   useEffect(() => {
@@ -54,43 +49,23 @@ function FormMakeKurir({
   const handleDataPengiriman = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (
-      name == "" ||
-      jalur == "" ||
-      daerah == "" ||
-      status == "" ||
-      nomorHP == "" ||
-      alamat == ""
-    ) {
+    if (!name || !jalur || !daerah || !status || !nomorHP || !alamat) {
       console.log("ISI FORM DATA PENGIRIMAN DENGAN BENAR");
+      return;
     } else {
-      const result = await postDataKurir(
-        token,
-        name,
-        jalur,
-        daerah,
-        status,
-        nomorHP,
-        alamat,
-      );
-
-      console.log("ini isi dari data pengiriman ", result?.data);
-
-      if (result?.data == true) {
-        setHandleConfirmAlert(true);
-        setHandleConfirm(false);
-      } else {
-        setHandleConfirmAlert(false);
-        setHandleConfirm(true);
-      }
+      postKurir({
+        name: name,
+        jalur: jalur,
+        daerah: daerah,
+        status: status,
+        nomorHP: nomorHP,
+        alamat: alamat,
+      });
     }
 
-    {
-      loading && (
-        <div>
-          <h1>sedang menambahkan data ke backend...</h1>
-        </div>
-      );
+    if (isSuccess) {
+      reset(); // reset state mutation agar tidak stuck di isSuccess
+      toast.success("kurir berhasil ditambahkan!!");
     }
   };
 
@@ -183,8 +158,12 @@ function FormMakeKurir({
               />
             </label>
           </div>
-          <button type="submit" className="w-[200px] h-[50px] button-form">
-            daftar kurir
+          <button
+            type="submit"
+            disabled={isPending}
+            className="w-[200px] h-[50px] button-form"
+          >
+            {isPending ? "Menyimpan..." : "Simpan Kurir"}
           </button>
         </form>
       </div>

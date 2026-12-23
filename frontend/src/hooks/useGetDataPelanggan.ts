@@ -23,7 +23,7 @@ export const useGetDataPelanggan = () => {
   } = useQuery<Pelanggan[]>({
     queryKey: ["Pelanggan", token],
     queryFn: async () => {
-      const response = await baseURL.get("customers/all", {
+      const response = await baseURL.get("/customers/all", {
         headers: { Authorization: `Bearer ${token}` },
       });
 

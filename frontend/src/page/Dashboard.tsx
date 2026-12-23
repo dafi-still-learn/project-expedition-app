@@ -144,10 +144,7 @@ function Dashboard() {
               <div className="shadow-lg grid gap-1 grid-cols-1 col-span-2">
                 {loadingPaket ? (
                   <p>Memuat data paket..</p>
-                ) : dataPaket.map((item) => item.harga_pengiriman).length ===
-                    0 ||
-                  dataPaket.map((item) => item.tanggal_pengiriman).length ===
-                    0 ? (
+                ) : dataPaket.length === 0 ? (
                   <p>Belum ada data paket..</p>
                 ) : (
                   <>

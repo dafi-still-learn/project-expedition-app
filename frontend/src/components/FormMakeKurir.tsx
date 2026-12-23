@@ -3,7 +3,6 @@ import { OnInputWilayah } from "../services/inputAutoCompleteWilayah";
 import { usePostDataKurir } from "../services/dataKurir";
 import { ConfirmKurir } from "./ConfirmKurir";
 import { ConfirmAlertKurir } from "./AlertFormKurir";
-import { toast } from "react-toastify";
 
 type FormDeliveryProps = {
   setNameD: (value: string) => void;
@@ -22,7 +21,7 @@ function FormMakeKurir({
   setNomorHpKurirD,
   setAlamatKurirD,
 }: FormDeliveryProps): React.JSX.Element {
-  const { mutate: postKurir, isPending, isSuccess, reset } = usePostDataKurir();
+  const { mutate: postKurir, isPending } = usePostDataKurir();
 
   const [handleConfirm, setHandleConfirm] = useState<boolean>(false);
   const [handleConfirmAlert, setHandleConfirmAlert] = useState<boolean>(false);
@@ -61,11 +60,6 @@ function FormMakeKurir({
         nomorHP: nomorHP,
         alamat: alamat,
       });
-    }
-
-    if (isSuccess) {
-      reset(); // reset state mutation agar tidak stuck di isSuccess
-      toast.success("kurir berhasil ditambahkan!!");
     }
   };
 

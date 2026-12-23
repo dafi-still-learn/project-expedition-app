@@ -10,8 +10,7 @@ import App from "./App.js";
 import { AuthProvider } from "./auth/AuthContext.js";
 
 import "react-toastify/dist/ReactToastify.css";
-import { Toaster } from "react-hot-toast";
-
+import { ToastContainer } from "react-toastify";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -36,7 +35,17 @@ createRoot(document.getElementById("root") as HTMLElement).render(
         <BrowserRouter>
           <App />
 
-          <Toaster position="top-right" />
+          <ToastContainer
+            position="top-right"
+            autoClose={3000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+          />
         </BrowserRouter>
       </AuthProvider>
       <ReactQueryDevtools initialIsOpen={false} />

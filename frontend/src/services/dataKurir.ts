@@ -35,9 +35,13 @@ export const usePostDataKurir = () => {
       );
       return response.data;
     },
-    onSuccess: () => {
-      toast.success("Kurir berhasil ditambahkan!");
-      queryClient.invalidateQueries({ queryKey: ["kurir"] });
+    onSuccess: (data) => {
+      if (data?.message?.includes(true)) {
+        toast.warning("data sudah digunakan");
+      } else {
+        toast.success("Kurir berhasil ditambahkan!");
+        queryClient.invalidateQueries({ queryKey: ["kurir"] });
+      }
     },
 
     onError: (err) => {

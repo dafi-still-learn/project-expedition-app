@@ -4,9 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { LoginOperator } from "../api/AuthApi";
 import { useAuth } from "../auth/AuthContext";
-import { checkProfil } from "../services/dataProfil";
+import { useCheckProfil } from "../services/dataProfil";
 
 function Login() {
+  const { mutate: checkProfil, isPending } = useCheckProfil();
+
   const { token, role, login } = useAuth();
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -39,51 +41,49 @@ function Login() {
         const userId = result?.data.user_id;
         const accessToken = result?.data.access_token;
 
+        const user_ids = userId !== null ? Number(userId) : null;
+
         // Set common localStorage values
         localStorage.setItem("username", username);
         localStorage.setItem("userId", userId);
         localStorage.setItem("emailUser", result.data?.email_user);
 
         // Check profil
-        const checkDataProfil = await checkProfil(userId);
+        if (user_ids !== null) {
+          checkProfil(user_ids, {
+            onSuccess: (data) => {
+              if (data?.success === true) {
+                localStorage.setItem("email_user", data?.email_user);
+                localStorage.setItem("nama_user", data?.nama_user);
+                localStorage.setItem("nama_panggilan", data?.nama_panggilan);
+                localStorage.setItem(
+                  "tanggal_lahir_user",
+                  data?.tanggal_lahir_user,
+                );
+                localStorage.setItem("nomor_hp_user", data?.nomor_hp_user);
+                localStorage.setItem("alamat_sekarang", data?.alamat_sekarang);
+                localStorage.setItem("penempatan", data?.penempatan);
+                localStorage.setItem(
+                  "jabatan_sekarang",
+                  data?.jabatan_sekarang,
+                );
+                console.log("user sudah memiliki profil");
+              } else {
+                // Profil belum lengkap
+                localStorage.setItem("profilComplete", "true");
+              }
 
-        // Save profil data if exists
-        if (checkDataProfil?.data.success === true) {
-          localStorage.setItem("email_user", checkDataProfil?.data.email_user);
-          localStorage.setItem("nama_user", checkDataProfil?.data.nama_user);
-          localStorage.setItem(
-            "nama_panggilan",
-            checkDataProfil?.data.nama_panggilan,
-          );
-          localStorage.setItem(
-            "tanggal_lahir_user",
-            checkDataProfil?.data.tanggal_lahir_user,
-          );
-          localStorage.setItem(
-            "nomor_hp_user",
-            checkDataProfil?.data.nomor_hp_user,
-          );
-          localStorage.setItem(
-            "alamat_sekarang",
-            checkDataProfil?.data.alamat_sekarang,
-          );
-          localStorage.setItem("penempatan", checkDataProfil?.data.penempatan);
-          localStorage.setItem(
-            "jabatan_sekarang",
-            checkDataProfil?.data.jabatan_sekarang,
-          );
-          console.log("user sudah memiliki profil");
-        } else {
-          // Profil belum lengkap
-          localStorage.setItem("profilComplete", "true");
+              // Update context dengan token DAN role langsung (sinkron)
+              // agar ProtectedRoute/RoleRoute tidak redirect balik ke /login
+              login(accessToken, userRole);
+
+              // Navigate ke dashboard - context akan ter-update di background
+              navigate("/dashboard", { replace: true });
+            },
+          });
         }
 
-        // Update context dengan token DAN role langsung (sinkron)
-        // agar ProtectedRoute/RoleRoute tidak redirect balik ke /login
-        login(accessToken, userRole);
-
-        // Navigate ke dashboard - context akan ter-update di background
-        navigate("/dashboard", { replace: true });
+        // Save profil data if exists
       }
     } catch (err) {
       console.log("terjadi error", err);

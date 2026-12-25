@@ -1,9 +1,12 @@
 import "../css/Profil.css";
 import "../index.css";
 import React, { useState } from "react";
-import { postDataProfil } from "../services/dataProfil";
+import { usePostDataProfil } from "../services/dataProfil";
+import { toast } from "react-toastify";
 
 function Profil({ onComplete }: any): React.JSX.Element {
+  const { mutate: postProfil, isPending } = usePostDataProfil();
+
   const [nama, setNama] = useState<string>("");
   const [panggilan, setPanggilan] = useState<string>("");
   const [tanggalLahir, setTanggalLahir] = useState<any>("");
@@ -35,34 +38,37 @@ function Profil({ onComplete }: any): React.JSX.Element {
           alert("user_id tidak ditemukan di localStorage");
           return;
         }
-        const response = await postDataProfil(
-          user_id,
-          email_user,
-          nama,
-          panggilan,
-          tanggalLahir,
-          nomorHp,
-          alamat,
-          penempatan,
-          jabatan,
-        );
+        postProfil(
+          {
+            user_id: user_id,
+            email_user: email_user,
+            nama_user: nama,
+            nama_panggilan: panggilan,
+            tanggal_lahir_user: tanggalLahir,
+            nomor_hp_user: nomorHp,
+            alamat_sekarang: alamat,
+            penempatan: penempatan,
+            jabatan_sekarang: jabatan,
+          },
+          {
+            onSuccess: (data) => {
+              toast.success("profil berhasil ditambahkan");
 
-        onComplete;
-
-        console.log("response profil ", response?.data.email_user);
-        localStorage.setItem("email_user", response?.data.email_user);
-        localStorage.setItem("nama_user", response?.data.nama_user);
-        localStorage.setItem("nama_panggilan", response?.data.nama_panggilan);
-        localStorage.setItem(
-          "tanggal_lahir_user",
-          response?.data.tanggal_lahir_user,
-        );
-        localStorage.setItem("nomor_hp_user", response?.data.nomor_hp_user);
-        localStorage.setItem("alamat_sekarang", response?.data.alamat_sekarang);
-        localStorage.setItem("penempatan", response?.data.penempatan);
-        localStorage.setItem(
-          "jabatan_sekarang",
-          response?.data.jabatan_sekarang,
+              console.log("response profil ", data?.email_user);
+              localStorage.setItem("email_user", data?.email_user);
+              localStorage.setItem("nama_user", data?.nama_user);
+              localStorage.setItem("nama_panggilan", data?.nama_panggilan);
+              localStorage.setItem(
+                "tanggal_lahir_user",
+                data?.tanggal_lahir_user,
+              );
+              localStorage.setItem("nomor_hp_user", data?.nomor_hp_user);
+              localStorage.setItem("alamat_sekarang", data?.alamat_sekarang);
+              localStorage.setItem("penempatan", data?.penempatan);
+              localStorage.setItem("jabatan_sekarang", data?.jabatan_sekarang);
+              onComplete;
+            },
+          },
         );
       }
     } catch (err) {

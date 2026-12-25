@@ -1,10 +1,12 @@
 import "../css/Profil.css";
 import "../index.css";
 import React, { useState } from "react";
-import { putDataProfil } from "../services/dataProfil";
+import { usePutDataProfil } from "../services/dataProfil";
+import { toast } from "react-toastify";
 
 function EditProfil({ onComplete, onClose }: any): React.JSX.Element {
   // Prefill dari localStorage jika ada, jadi user tidak perlu ketik ulang
+  const { mutate: editProfil, isPending } = usePutDataProfil();
   const userIdRaw = localStorage.getItem("userId");
 
   console.log("isi dari user id di edit profil", userIdRaw);
@@ -55,36 +57,46 @@ function EditProfil({ onComplete, onClose }: any): React.JSX.Element {
           alert("user_id tidak ditemukan di localStorage");
           return;
         }
-        const response = await putDataProfil(
-          user_id,
-          email_user,
-          nama,
-          panggilan,
-          tanggalLahir,
-          nomorHp,
-          alamat,
-          penempatan,
-          jabatan,
+        editProfil(
+          {
+            user_id: user_id,
+            email_user: email_user,
+            nama_user: nama,
+            nama_panggilan: panggilan,
+            tanggal_lahir_user: tanggalLahir,
+            nomor_hp_user: nomorHp,
+            alamat_sekarang: alamat,
+            penempatan: penempatan,
+            jabatan_sekarang: jabatan,
+          },
+          {
+            onSuccess: (data) => {
+              toast.success("profil berhasil di edit");
+
+              console.log("response profil ", data?.data.email_user);
+              localStorage.setItem("email_user", data?.data.email_user);
+              localStorage.setItem("nama_user", data?.data.nama_user);
+              localStorage.setItem("nama_panggilan", data?.data.nama_panggilan);
+              localStorage.setItem(
+                "tanggal_lahir_user",
+                data?.data.tanggal_lahir_user,
+              );
+              localStorage.setItem("nomor_hp_user", data?.data.nomor_hp_user);
+              localStorage.setItem(
+                "alamat_sekarang",
+                data?.data.alamat_sekarang,
+              );
+              localStorage.setItem("penempatan", data?.data.penempatan);
+              localStorage.setItem(
+                "jabatan_sekarang",
+                data?.data.jabatan_sekarang,
+              );
+              onComplete?.();
+            },
+          },
         );
 
         // setelah sukses simpan: tutup form dan refresh data di dashboard
-        onComplete?.();
-
-        console.log("response profil ", response?.data.email_user);
-        localStorage.setItem("email_user", response?.data.email_user);
-        localStorage.setItem("nama_user", response?.data.nama_user);
-        localStorage.setItem("nama_panggilan", response?.data.nama_panggilan);
-        localStorage.setItem(
-          "tanggal_lahir_user",
-          response?.data.tanggal_lahir_user,
-        );
-        localStorage.setItem("nomor_hp_user", response?.data.nomor_hp_user);
-        localStorage.setItem("alamat_sekarang", response?.data.alamat_sekarang);
-        localStorage.setItem("penempatan", response?.data.penempatan);
-        localStorage.setItem(
-          "jabatan_sekarang",
-          response?.data.jabatan_sekarang,
-        );
       }
     } catch (err) {
       console.log("terjadi error pada pengiriman data profil", err);

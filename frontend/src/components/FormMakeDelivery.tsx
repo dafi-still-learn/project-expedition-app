@@ -176,8 +176,8 @@ function FormDelivery({
             return; // sudah ditangani oleh hook (warning/error toast)
           }
 
-          if (data?.id) {
-            setIdPaket(data?.id);
+          if (data?.result.id_paket) {
+            setIdPaket(data?.result.id_paket);
           }
 
           setHandleConfirm(true);

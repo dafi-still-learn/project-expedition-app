@@ -22,7 +22,7 @@ def input_user_profil(db: Session, user_id, email_user, nama_user, nama_panggila
         "jabatan_sekarang": jabatan_sekarang,
         "success": True
     }
-def check_data_profil(db: Session, user_id):
+def check_data_profil(db: Session, user_id: str):
     rows = db.scalars(select(Profil).where(Profil.user_id == user_id)).first()
     
     if rows is None:

@@ -34,7 +34,7 @@ def get_data_filter_pelanggan(
             kondisi.append(Kurir.status_kurir == status_kurir)
         if rating_kurir: 
             kondisi.append(Kurir.rating_kurir == rating_kurir)
-        if status_kurir:
+        if alamat_kurir:
             kondisi.append(Kurir.alamat_kurir == alamat_kurir)
         
         # if waktu is not None:

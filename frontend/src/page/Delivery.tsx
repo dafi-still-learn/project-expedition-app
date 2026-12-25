@@ -1,24 +1,53 @@
+import "../index.css";
 import { useState } from "react";
 import { Filter } from "@boxicons/react";
 import DetailDelivery from "../components/DetailDelivery";
 import { useGetDataPaket } from "../hooks/useGetDataPaket";
-import { FitlerDelivery } from "../services/filterDelivery";
+import { FitlerDelivery, useFilterDelivery } from "../services/filterDelivery";
+
+type FilterParams = {
+  nama_pengirim?: string;
+  nama_paket?: string;
+  tipe_paket?: string;
+  asal_kota?: string;
+  tujuan_kota?: string;
+  waktu?: string;
+};
 
 const Pengiriman = () => {
   const { dataPaket } = useGetDataPaket();
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [openFilter, setOpenFilter] = useState<boolean>(false);
-  const [dataFilter, setDataFilter] = useState<any[]>([]);
+  const [filterParams, setFilterParams] = useState<FilterParams | null>(null);
 
-  // data yang akan di‑render: filter aktif → dataFilter, else → dataPaket
-  const displayData = dataFilter.length > 0 ? dataFilter : dataPaket;
+  // Gunakan TanStack Query untuk filter (hanya aktif jika filterParams tidak null)
+  const { data: filteredData, isLoading: loadingFilter } = useFilterDelivery(
+    filterParams ?? {},
+    filterParams !== null,
+  );
+
+  // Data yang akan dirender: jika filter aktif gunakan hasil filter, else gunakan dataPaket
+  const displayData =
+    filterParams !== null && Array.isArray(filteredData)
+      ? filteredData
+      : dataPaket;
+
+  const handleFilter = (params: FilterParams) => {
+    // Jika semua parameter kosong, reset filter
+    const hasFilter = Object.values(params).some((v) => v && v.trim() !== "");
+    setFilterParams(hasFilter ? params : null);
+  };
+
+  const handleResetFilter = () => {
+    setFilterParams(null);
+  };
 
   return (
     <>
       {/* filter modal */}
       {openFilter && (
         <FitlerDelivery
-          filterData={setDataFilter}
+          onFilter={handleFilter}
           onClose={() => setOpenFilter(false)}
         />
       )}
@@ -28,20 +57,36 @@ const Pengiriman = () => {
           <div className="grid gap-6 grid-cols-5 w-full h-full">
             <div className="col-span-4 overflow-y-scroll grid gap-2 grid-rows-10">
               {/* header & tombol filter */}
-              <div className="flex justify-between bg-amber-200 row-span-1 delivery-card">
-                <h1>pengiriman</h1>
+              <div className="flex justify-between items-center bg-amber-200 row-span-1 delivery-card p-2">
+                <div className="flex items-center gap-3">
+                  <h1 className="text-xl font-semibold">pengiriman</h1>
+                  {filterParams && (
+                    <span className="text-sm text-gray-700 bg-white/60 px-2 py-1 rounded">
+                      Filter aktif
+                      <button
+                        onClick={handleResetFilter}
+                        className="ml-2 text-red-600 hover:underline"
+                      >
+                        (reset)
+                      </button>
+                    </span>
+                  )}
+                </div>
 
                 <button
-                  className="cursor-pointer"
+                  className="cursor-pointer p-2 hover:bg-amber-300 rounded"
                   onClick={() => setOpenFilter(true)}
+                  title="Filter pengiriman"
                 >
                   <Filter />
                 </button>
               </div>
 
               {/* daftar paket */}
-              <div className="overflow-y-scroll row-span-9 delivery-card grid gap-3">
-                {displayData.length === 0 ? (
+              <div className="overflow-y-scroll row-span-9 flex flex-col delivery-card grid gap-3">
+                {loadingFilter ? (
+                  <p className="text-center text-gray-500">Memuat data...</p>
+                ) : displayData.length === 0 ? (
                   <p className="text-center text-gray-500">Tidak ada data</p>
                 ) : (
                   displayData.map((item) => (

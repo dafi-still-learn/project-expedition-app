@@ -51,3 +51,7 @@
   border: 2px solid black;
   z-index: 99999999;
 }
+
+#filter_pengiriman {
+  padding: 20px;
+}

@@ -283,6 +283,10 @@ body {
   padding: 5px;
 }
 
+#filter_pengiriman {
+  padding: 20px;
+}
+
 /* 
 #filterDelivery {
   transform: translate(-50%, -50%);

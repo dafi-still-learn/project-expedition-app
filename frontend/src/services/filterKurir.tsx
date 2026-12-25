@@ -17,11 +17,11 @@ export const FilterKurir = ({ filterData }: any): React.JSX.Element => {
 
     const params = new URLSearchParams();
 
-    if (namaKurir) params.append("nama_pengirim", namaKurir);
-    if (jalurKurir) params.append("nama_paket", jalurKurir);
-    if (daerahKurir) params.append("tipe_paket", daerahKurir);
-    if (statusKurir) params.append("asal_kota", statusKurir);
-    if (ratingKurir) params.append("tujuan_kota", ratingKurir);
+    if (namaKurir) params.append("nama_kurir", namaKurir);
+    if (jalurKurir) params.append("jalur_kurir", jalurKurir);
+    if (daerahKurir) params.append("daerah_kurir", daerahKurir);
+    if (statusKurir) params.append("status_kurir", statusKurir);
+    if (ratingKurir) params.append("rating_kurir", ratingKurir);
     if (alamatKurir) params.append("alamat_kurir", alamatKurir);
 
     try {
